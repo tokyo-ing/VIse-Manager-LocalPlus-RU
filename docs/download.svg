@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="430" height="62" viewBox="0 0 430 62" role="img" aria-labelledby="title">
+  <title id="title">Скачать последнюю версию EXE для Windows x64</title>
+  <rect x="1" y="1" width="428" height="60" rx="11" fill="#111c2c" stroke="#ff782b" stroke-width="2"/>
+  <path fill="#ff782b" d="M12 1h297v60H12A11 11 0 0 1 1 50V12A11 11 0 0 1 12 1"/>
+  <g stroke="#101827" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M31 19v16m-7-7 7 7 7-7M20 36v6h22v-6"/>
+  </g>
+  <g font-family="Segoe UI,Arial,DejaVu Sans,sans-serif" text-anchor="middle" font-weight="700">
+    <text x="176" y="37" font-size="16" fill="#0c1523">Скачать последнюю версию</text>
+    <text x="369" y="37" font-size="15" fill="#ffffff">EXE · x64</text>
+  </g>
+</svg>
