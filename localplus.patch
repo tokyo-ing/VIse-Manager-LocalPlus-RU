@@ -1,0 +1,1838 @@
+diff --git a/Cargo.lock b/Cargo.lock
+index 7d5c839..c1e057e 100644
+--- a/Cargo.lock
++++ b/Cargo.lock
+@@ -180,7 +180,7 @@ dependencies = [
+  "objc2-foundation 0.3.2",
+  "parking_lot",
+  "percent-encoding",
+- "windows-sys 0.52.0",
++ "windows-sys 0.61.2",
+  "x11rb",
+ ]
+ 
+@@ -456,6 +456,15 @@ dependencies = [
+  "generic-array",
+ ]
+ 
++[[package]]
++name = "block-buffer"
++version = "0.12.3"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "43e7eabd7bc4da18c621ff9b7b3c6709f373bc4894616cdc37a72d4cf98b5e88"
++dependencies = [
++ "hybrid-array",
++]
++
+ [[package]]
+ name = "block2"
+ version = "0.5.1"
+@@ -519,6 +528,15 @@ version = "0.1.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "8f1fe948ff07f4bd06c30984e69f5b4899c516a3ef74f34df92a2df2ab535495"
+ 
++[[package]]
++name = "bzip2"
++version = "0.6.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "f3a53fac24f34a81bc9954b5d6cfce0c21e18ec6959f44f56e8e90e4bb7c346c"
++dependencies = [
++ "libbz2-rs-sys",
++]
++
+ [[package]]
+ name = "calloop"
+ version = "0.13.0"
+@@ -638,6 +656,21 @@ dependencies = [
+  "crossbeam-utils",
+ ]
+ 
++[[package]]
++name = "const-oid"
++version = "0.10.3"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "be95d4a884358a21a199689323c29e9256b4a1b315e22f183d155422041d3a9a"
++
++[[package]]
++name = "constant_time_eq"
++version = "0.6.2"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "144e7f1de087984240b7816d47f698b414979faa6f40839c5b86d6bd47db57b7"
++dependencies = [
++ "rustversion",
++]
++
+ [[package]]
+ name = "core-foundation"
+ version = "0.9.4"
+@@ -678,6 +711,12 @@ dependencies = [
+  "libc",
+ ]
+ 
++[[package]]
++name = "core_detect"
++version = "1.0.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "7f8f80099a98041a3d1622845c271458a2d73e688351bf3cb999266764b81d48"
++
+ [[package]]
+ name = "cpufeatures"
+ version = "0.2.17"
+@@ -687,6 +726,15 @@ dependencies = [
+  "libc",
+ ]
+ 
++[[package]]
++name = "cpufeatures"
++version = "0.3.2"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "792875f53bfca91efff5671af88fdc4e2522c9f2252002f23045316c3aaaba4f"
++dependencies = [
++ "libc",
++]
++
+ [[package]]
+ name = "crc32fast"
+ version = "1.5.6"
+@@ -718,20 +766,46 @@ dependencies = [
+  "typenum",
+ ]
+ 
++[[package]]
++name = "crypto-common"
++version = "0.2.2"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "ce6e4c961d6cd6c9a86db418387425e8bdeaf05b3c8bc1411e6dca4c252f1453"
++dependencies = [
++ "hybrid-array",
++]
++
+ [[package]]
+ name = "cursor-icon"
+ version = "1.2.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "f27ae1dd37df86211c42e150270f82743308803d90a6f6e6651cd730d5e1732f"
+ 
++[[package]]
++name = "deflate64"
++version = "0.1.12"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "ac6b926516df9c60bfa16e107b21086399f8285a44ca9711344b9e553c5146e2"
++
+ [[package]]
+ name = "digest"
+ version = "0.10.7"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "9ed9a281f7bc9b7576e61468ba615a66a5c8cfdff42420a70aa82701a3b1e292"
+ dependencies = [
+- "block-buffer",
+- "crypto-common",
++ "block-buffer 0.10.4",
++ "crypto-common 0.1.7",
++]
++
++[[package]]
++name = "digest"
++version = "0.11.3"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "f1dd6dbb5841937940781866fa1281a1ff7bd3bf827091440879f9994983d5c2"
++dependencies = [
++ "block-buffer 0.12.3",
++ "const-oid",
++ "crypto-common 0.2.2",
+ ]
+ 
+ [[package]]
+@@ -931,6 +1005,20 @@ dependencies = [
+  "bytemuck",
+ ]
+ 
++[[package]]
++name = "encoding_rs"
++version = "0.8.44"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "89253175e704ab869b04f9db224d38630e0211a53841a79181deae0889e169f5"
++dependencies = [
++ "cfg-if",
++ "core_detect",
++ "multiversion_no_op",
++ "rustversion",
++ "scopeguard",
++ "simdutf8",
++]
++
+ [[package]]
+ name = "endi"
+ version = "1.1.1"
+@@ -1427,6 +1515,15 @@ version = "0.4.3"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "7f24254aa9a54b5c858eaee2f5bccdb46aaf0e486a595ed5fd8f86ba55232a70"
+ 
++[[package]]
++name = "hybrid-array"
++version = "0.4.16"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "bddab54b28b8a2c2c8b5c976a5a325b3f166910cf5b0f64f0a415e9317072a89"
++dependencies = [
++ "typenum",
++]
++
+ [[package]]
+ name = "icu_collections"
+ version = "2.4.0"
+@@ -1666,6 +1763,12 @@ dependencies = [
+  "smallvec",
+ ]
+ 
++[[package]]
++name = "libbz2-rs-sys"
++version = "0.2.8"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "1d7ec35daa100c021d93d843dffb47767f7a042751403fccb254424fb4ba9252"
++
+ [[package]]
+ name = "libc"
+ version = "0.2.191"
+@@ -1745,6 +1848,21 @@ version = "0.4.35"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "5d15f86d12da44cd8d4ec3c73984537eb7f4cadcb9776a575a0a8a05ca11005c"
+ 
++[[package]]
++name = "lzma-rust2"
++version = "0.26.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "77b1ef24c57b441d91c7f70c72848ba55b1cf17838843d0a4ea75a9115284221"
++dependencies = [
++ "sha2 0.11.3",
++]
++
++[[package]]
++name = "lzma-rust2"
++version = "0.27.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "20067898f0c218545f6e00c366a15d9e266ef4214de13dd68923f4d57a62ce9f"
++
+ [[package]]
+ name = "memchr"
+ version = "2.8.4"
+@@ -1799,6 +1917,12 @@ dependencies = [
+  "pxfm",
+ ]
+ 
++[[package]]
++name = "multiversion_no_op"
++version = "1.0.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "743fb55ba31b18fb1ecef6bdc9aa2743314978ac084044301a7eee33fb99a20d"
++
+ [[package]]
+ name = "naga"
+ version = "30.0.2"
+@@ -1866,6 +1990,18 @@ dependencies = [
+  "jni-sys 0.3.1",
+ ]
+ 
++[[package]]
++name = "nix"
++version = "0.32.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "77730ed34f01f4990cb2ea67fec715ecebc6fab9a6396cf83c5529b13f581bdc"
++dependencies = [
++ "bitflags 2.13.2",
++ "cfg-if",
++ "cfg_aliases",
++ "libc",
++]
++
+ [[package]]
+ name = "nohash-hasher"
+ version = "0.2.0"
+@@ -2421,6 +2557,12 @@ dependencies = [
+  "zerovec",
+ ]
+ 
++[[package]]
++name = "ppmd-rust"
++version = "1.6.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "4edb17caef3dff99bf51ec861740f49c9f101414b977badc7799eaa8e3f5784c"
++
+ [[package]]
+ name = "ppv-lite86"
+ version = "0.2.21"
+@@ -2739,6 +2881,22 @@ dependencies = [
+  "syn 3.0.10",
+ ]
+ 
++[[package]]
++name = "sevenz-rust2"
++version = "0.30.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "efc3f083f72b3e6eb599b32659a3fad0297d5b0eb36ba219c56c7143c3fc768d"
++dependencies = [
++ "bzip2",
++ "crc32fast",
++ "flate2",
++ "js-sys",
++ "lzma-rust2 0.27.0",
++ "ppmd-rust",
++ "wasm-bindgen",
++ "zstd",
++]
++
+ [[package]]
+ name = "sha2"
+ version = "0.10.9"
+@@ -2746,8 +2904,19 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "a7507d819769d01a365ab707794a4084392c824f54a7a6a7862f8c3d0892b283"
+ dependencies = [
+  "cfg-if",
+- "cpufeatures",
+- "digest",
++ "cpufeatures 0.2.17",
++ "digest 0.10.7",
++]
++
++[[package]]
++name = "sha2"
++version = "0.11.3"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "820083d430c52864bf834423fc988cbcf61685d6f9d22a765a64e3f6cfe3521c"
++dependencies = [
++ "cfg-if",
++ "cpufeatures 0.3.2",
++ "digest 0.11.3",
+ ]
+ 
+ [[package]]
+@@ -3098,6 +3267,12 @@ dependencies = [
+  "rustc-hash 2.1.5",
+ ]
+ 
++[[package]]
++name = "typed-path"
++version = "0.13.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "9ce898823d8cd0f028662d2f349694b1af0a5cc9be83f1d213a00d3147445e1e"
++
+ [[package]]
+ name = "typenum"
+ version = "1.20.1"
+@@ -3232,12 +3407,15 @@ version = "0.4.2"
+ dependencies = [
+  "anyhow",
+  "eframe",
++ "encoding_rs",
+  "fs2",
+  "rfd",
+  "serde",
+  "serde_json",
+- "sha2",
++ "sevenz-rust2",
++ "sha2 0.10.9",
+  "tempfile",
++ "zip",
+ ]
+ 
+ [[package]]
+@@ -4207,6 +4385,26 @@ dependencies = [
+  "synstructure",
+ ]
+ 
++[[package]]
++name = "zeroize"
++version = "1.9.2"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "85ccff8a4805aba1eaa4cd4afcd49f7557dd2cf5fd79ffc37f8959466effc5aa"
++dependencies = [
++ "zeroize_derive",
++]
++
++[[package]]
++name = "zeroize_derive"
++version = "1.5.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "3c50655cbb0fe3fc43170059e702f1ce5e19b84cec58dc87b037a09935c2f328"
++dependencies = [
++ "proc-macro2",
++ "quote",
++ "syn 2.0.119",
++]
++
+ [[package]]
+ name = "zerotrie"
+ version = "0.2.5"
+@@ -4240,6 +4438,30 @@ dependencies = [
+  "syn 3.0.10",
+ ]
+ 
++[[package]]
++name = "zip"
++version = "9.10.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "2818a6b0a5ec71ca380f55ac6af397b26bfdb8e3764115e2e628245e096a6611"
++dependencies = [
++ "bzip2",
++ "constant_time_eq",
++ "crc32fast",
++ "deflate64",
++ "flate2",
++ "getrandom 0.4.4",
++ "indexmap",
++ "libc",
++ "lzma-rust2 0.26.1",
++ "memchr",
++ "nix",
++ "ppmd-rust",
++ "typed-path",
++ "windows-sys 0.101.0",
++ "zeroize",
++ "zstd",
++]
++
+ [[package]]
+ name = "zlib-rs"
+ version = "0.6.10"
+@@ -4252,6 +4474,34 @@ version = "1.0.23"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "29666d0abbfad1e3dc4dcf6144730dd3a3ab225bbbdac83319345b1b44ccfc1b"
+ 
++[[package]]
++name = "zstd"
++version = "0.14.6"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "d25f36787002b70aac879a442581115c6e081666bcb8c3ed9e84ce39d7808e7f"
++dependencies = [
++ "zstd-safe",
++]
++
++[[package]]
++name = "zstd-safe"
++version = "8.5.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "0f95732a2aa71ff534f91aeeab9563307c63f6cf74e84c6dac899e6bcdec8fcc"
++dependencies = [
++ "zstd-sys",
++]
++
++[[package]]
++name = "zstd-sys"
++version = "2.2.1+zstd.1.6.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "f2942abde77c8e89708627091e1001f664c8f50e4979ca99d0d30a4ee5f40127"
++dependencies = [
++ "cc",
++ "pkg-config",
++]
++
+ [[package]]
+ name = "zune-core"
+ version = "0.5.3"
+diff --git a/Cargo.toml b/Cargo.toml
+index 1ee6aa3..10684fa 100644
+--- a/Cargo.toml
++++ b/Cargo.toml
+@@ -10,12 +10,15 @@ path = "src/main.rs"
+ [dependencies]
+ anyhow = "1"
+ eframe = { version = "0.38", default-features = false, features = ["default_fonts", "glow", "accesskit", "x11", "clipboard"] }
++encoding_rs = "0.8.44"
+ fs2 = "0.4"
+ rfd = "0.16"
+ serde = { version = "1", features = ["derive"] }
+ serde_json = "1"
++sevenz-rust2 = { version = "0.30.0", default-features = false, features = ["compress", "deflate", "bzip2", "ppmd", "zstd", "util"] }
+ sha2 = "0.10"
+ tempfile = "3"
++zip = { version = "9.10.1", default-features = false, features = ["deflate-flate2-zlib-rs", "deflate64", "bzip2", "lzma", "xz", "ppmd", "zstd"] }
+ 
+ [profile.release]
+ lto = "thin"
+diff --git a/src/archives.rs b/src/archives.rs
+new file mode 100644
+index 0000000..8a23e9c
+--- /dev/null
++++ b/src/archives.rs
+@@ -0,0 +1,250 @@
++use super::*;
++use std::io::{self, Read};
++use std::sync::atomic::{AtomicU8, Ordering};
++
++static LEGACY: AtomicU8 = AtomicU8::new(0);
++pub fn encoding() -> u8 {
++    LEGACY.load(Ordering::Relaxed)
++}
++pub fn set_encoding(id: u8) {
++    LEGACY.store(id, Ordering::Relaxed)
++}
++
++// Prefer UTF-8. Estimate a single legacy code page for the whole archive,
++// so directories and their child entries always use the same spelling.
++fn score(raw: &[u8], enc: &'static encoding_rs::Encoding) -> i64 {
++    let (text, _) = enc.decode_without_bom_handling(raw);
++    let mut total = 0;
++    let mut lower = false;
++    for ch in text.chars() {
++        if ch.is_ascii() {
++            lower = false;
++            continue;
++        }
++        let cyr = matches!(
++            ch,
++            'А'..='я' | 'ё' | 'Ё' | 'і' | 'І' | 'ї' | 'Ї' | 'є' | 'Є' | 'ґ' | 'Ґ'
++        );
++        total += if !cyr {
++            -5
++        } else if ch.is_lowercase() {
++            3
++        } else if lower {
++            -3
++        } else {
++            2
++        };
++        lower = cyr && ch.is_lowercase();
++    }
++    total
++}
++fn legacy_choice(names: &[Vec<u8>], mode: u8) -> u8 {
++    if mode != 0 {
++        return mode;
++    }
++    let mut best = (0, 3);
++    for (id, enc) in [(1, encoding_rs::IBM866), (2, encoding_rs::WINDOWS_1251)] {
++        let points = names.iter().map(|n| score(n, enc)).sum::<i64>();
++        if points > best.0 {
++            best = (points, id)
++        }
++    }
++    best.1
++}
++fn target(root: &Path, name: &str, dir: bool) -> Result<Option<PathBuf>> {
++    let normal = name.replace('\\', "/");
++    let clean = normal.trim_end_matches('/');
++    if clean == "." && dir {
++        return Ok(None);
++    }
++    ensure!(
++        !clean.is_empty() && !normal.starts_with('/') && !clean.contains('\u{fffd}'),
++        "Недопустимое имя файла в архиве"
++    );
++    let path = Path::new(clean.trim_start_matches("./"));
++    safe_relative(path)?;
++    let dest = safe_target(root, path)?;
++    if dir {
++        fs::create_dir_all(dest)?;
++        return Ok(None);
++    }
++    fs::create_dir_all(dest.parent().unwrap())?;
++    Ok(Some(dest))
++}
++fn write_entry(path: &Path, size: u64, input: &mut dyn Read) -> Result<()> {
++    let mut out = fs::OpenOptions::new()
++        .create_new(true)
++        .write(true)
++        .open(path)
++        .with_context(|| format!("Не удалось создать файл {}", path.display()))?;
++    let count = io::copy(&mut input.take(size.saturating_add(1)), &mut out)?;
++    ensure!(count == size, "Неверный размер файла {}", path.display());
++    Ok(())
++}
++pub fn zip_file(file: &Path, root: &Path) -> Result<()> {
++    let mut z = zip::ZipArchive::new(io::BufReader::new(fs::File::open(file)?))?;
++    let mut names = Vec::new();
++    for i in 0..z.len() {
++        let f = z.by_index_raw(i)?;
++        if std::str::from_utf8(f.name_raw()).is_err() {
++            names.push(f.name_raw().to_vec());
++        }
++    }
++    let mode = legacy_choice(&names, encoding());
++    for i in 0..z.len() {
++        let mut f = z.by_index(i)?;
++        ensure!(
++            !f.is_symlink()
++                && matches!(
++                    f.unix_mode().unwrap_or_default() & 0o170000,
++                    0 | 0o100000 | 0o040000
++                ),
++            "O pacote contém links ou arquivos especiais."
++        );
++        let name = if std::str::from_utf8(f.name_raw()).is_ok() || mode == 3 {
++            f.name()?.into_owned()
++        } else {
++            let code = if mode == 1 {
++                encoding_rs::IBM866
++            } else {
++                encoding_rs::WINDOWS_1251
++            };
++            code.decode_without_bom_handling(f.name_raw())
++                .0
++                .into_owned()
++        };
++        if let Some(path) = target(root, &name, f.is_dir())? {
++            write_entry(&path, f.size(), &mut f)?;
++        }
++    }
++    Ok(())
++}
++pub fn seven(file: &Path, root: &Path) -> Result<()> {
++    let mut z = sevenz_rust2::ArchiveReader::open(file, sevenz_rust2::Password::empty())?;
++    for f in &z.archive().files {
++        let attr = f.windows_attributes;
++        ensure!(
++            !f.is_anti_item
++                && attr & 0x400 == 0
++                && matches!((attr >> 16) & 0o170000, 0 | 0o040000 | 0o100000),
++            "O pacote contém links ou arquivos especiais."
++        );
++    }
++    z.for_each_entries(|f, reader| {
++        let result = (|| -> Result<()> {
++            if let Some(path) = target(root, &f.name, f.is_directory)? {
++                write_entry(&path, f.size, reader)?;
++            }
++            Ok(())
++        })();
++        result.map_err(|e| io::Error::other(format!("{e:#}")))?;
++        Ok(true)
++    })?;
++    Ok(())
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++    use std::io::Write;
++    #[test]
++    fn legacy_zip_full_import() -> Result<()> {
++        for code in [encoding_rs::IBM866, encoding_rs::WINDOWS_1251] {
++            let tmp = tempfile::tempdir()?;
++            let dir = tmp.path().join("Тестовая сборка");
++            fs::create_dir(&dir)?;
++            fs::write(dir.join("vodka-continued.exe"), b"")?;
++            let name = "plugins/Мой мод Ёж/Скорость.asi";
++            let raw = code.encode(name).0;
++            let source = tmp.path().join("Старый мод.zip");
++            let placeholder = "X".repeat(raw.len());
++            let mut writer = zip::ZipWriter::new(io::Cursor::new(Vec::new()));
++            writer.start_file(
++                placeholder.as_str(),
++                zip::write::SimpleFileOptions::default(),
++            )?;
++            writer.write_all(b"fixture")?;
++            let mut bytes = writer.finish()?.into_inner();
++            let offsets: Vec<_> = bytes
++                .windows(raw.len())
++                .enumerate()
++                .filter(|(_, part)| *part == placeholder.as_bytes())
++                .map(|(i, _)| i)
++                .collect();
++            assert_eq!(offsets.len(), 2);
++            for offset in offsets {
++                bytes[offset..offset + raw.len()].copy_from_slice(&raw);
++            }
++            fs::write(&source, bytes)?;
++            let package = Package::open(&source)?;
++            let plan = package.plan(Destination::Auto, true)?;
++            assert_eq!(plan[0].to, Path::new(name));
++            let r = crate::library::Runner::open(&dir)?;
++            crate::library::import(&r, "Старый мод".into(), &plan)?;
++            assert_eq!(fs::read(dir.join(name))?, b"fixture");
++        }
++        Ok(())
++    }
++    #[test]
++    fn archive_paths_and_collisions() -> Result<()> {
++        let t = tempfile::tempdir()?;
++        for path in [
++            "../bad.asi",
++            "/bad.asi",
++            r"..\bad.asi",
++            "C:/bad.asi",
++            "plugins/CON.asi",
++            "plugins/файл:имя.asi",
++        ] {
++            assert!(target(t.path(), path, false).is_err());
++        }
++        let dest = target(t.path(), "plugins/Москва.asi", false)?.unwrap();
++        write_entry(&dest, 1, &mut &b"a"[..])?;
++        assert!(write_entry(&dest, 1, &mut &b"b"[..]).is_err());
++        assert_eq!(fs::read(dest)?, b"a");
++        Ok(())
++    }
++
++    // Generated by WinRAR, 7-Zip and Python tarfile. Each contains inert text only.
++    #[test]
++    fn external_cyrillic_archives() -> Result<()> {
++        for (name, hex) in [
++            (
++                "Архив.7z",
++                "377abcaf271c000423fd88cd8d0000000000000022000000000000008f353bea010008746573742d6f6e6c79000000813307ae0fceb1b1a1092aaed3aa85262813fb9589a51a0350c48bc84bc288f7c3857edbcc801eef93347fbb2cc5d2c45492f0f5f80b43228f2f0a8da28e59a5fc1163f9bdad1019d4a121a205a1df961154839e5cd28da0e883f22a4372397275deda97ae332d1a5ede60ed2502556264aa4e2c495cf24dff97e43e3de017060d0109808000070b01000123030101055d001000000c80ca0a01ac2ea0670000",
++            ),
++            (
++                "Архив.rar",
++                "526172211a0701003392b5e50a01050600050101808000b0559ca04302030b89000489002030aab26680000027706c7567696e732fd0a2d0b5d181d18220d081d0b62fd09cd0bed0b920d0bcd0bed0b42e6173690a030210fb4f5fa097dd01746573742d6f6e6c79c89de3a52b02030b0001001080000015706c7567696e732fd0a2d0b5d181d18220d081d0b60a030210fb4f5fa097dd01a2263c2a1d02030b0001001080000007706c7567696e730a03028b394e5fa097dd011d77565103050400",
++            ),
++            (
++                "Архив.tar.gz",
++                "1f8b0800b6c2336b02ffedd7cf4ac3301c07f09ef7147981a5f9e54fd31d463d7af41502162d6c73ac19cce3f61c9e7c061504f119b23732758888ab275b46f7fd5048c82587f0fd26e5294f2faedce6b274d7e52ae98438681b8550fa7bdeac93902413b6497ab0aebd5bc5ed93f3247336f7d5bc9c929de4c66839d15c1891c56f94c0e02d67eb9b6a51a75deed184da5adb9eff3827a3485b4d32cbe2ba3522e6df20ff9de3a7d0ff56fdee7f83feef8322b674fe76fad503e1313cefb7fb1d0bdbf0928e8e5e0f593c9d5ce17a1852ff17112b8af424fa9f842685fe3f97fe273af2fe27f47f1f74fe57ff8787f01e5e59788bc3137775850b61e0fd7f188ae6acff35ffd9e7bbbea5ff63d87ff6bf14cdffbf40fe3be7cbda8fef16b37b440100000000000000000060503e007776306800280000",
++            ),
++            (
++                "Архив.zip",
++                "504b03041400000000001c8b9d5d00000000000000000000000008000000706c7567696e732f504b03041400000800001c8b9d5d00000000000000000000000016000000706c7567696e732fd0a2d0b5d181d18220d081d0b62f504b03040a00000800001c8b9d5d30aab266090000000900000027000000706c7567696e732fd0a2d0b5d181d18220d081d0b62fd09cd0bed0b920d0bcd0bed0b42e617369746573742d6f6e6c79504b01023f001400000000001c8b9d5d000000000000000000000000080024000000000000001000000000000000706c7567696e732f0a00200000000000010018008b394e5fa097dd0100000000000000000000000000000000504b01023f001400000800001c8b9d5d000000000000000000000000160024000000000000001000000026000000706c7567696e732fd0a2d0b5d181d18220d081d0b62f0a002000000000000100180010fb4f5fa097dd0100000000000000000000000000000000504b01023f000a00000800001c8b9d5d30aab266090000000900000027002400000000000000200000005a000000706c7567696e732fd0a2d0b5d181d18220d081d0b62fd09cd0bed0b920d0bcd0bed0b42e6173690a002000000000000100180010fb4f5fa097dd0100000000000000000000000000000000504b050600000000030003003b010000a80000000000",
++            ),
++        ] {
++            let tmp = tempfile::tempdir()?;
++            let runner_dir = tmp.path().join("Тестовая сборка");
++            fs::create_dir(&runner_dir)?;
++            fs::write(runner_dir.join("vodka-continued.exe"), b"")?;
++            let source = tmp.path().join(name);
++            let bytes: Vec<u8> = (0..hex.len())
++                .step_by(2)
++                .map(|i| u8::from_str_radix(&hex[i..i + 2], 16).unwrap())
++                .collect();
++            fs::write(&source, bytes)?;
++            let package = Package::open(&source).context(name)?;
++            let plan = package.plan(Destination::Auto, true)?;
++            let target = Path::new("plugins/Тест Ёж/Мой мод.asi");
++            assert_eq!(plan[0].to, target, "{name}");
++            let runner = crate::library::Runner::open(&runner_dir)?;
++            crate::library::import(&runner, "Мой мод".into(), &plan)?;
++            assert_eq!(fs::read(runner_dir.join(target))?, b"test-only");
++            println!("{name} OK");
++        }
++        Ok(())
++    }
++}
+diff --git a/src/i18n.rs b/src/i18n.rs
+index 27b9dfa..bcd6806 100644
+--- a/src/i18n.rs
++++ b/src/i18n.rs
+@@ -8,11 +8,13 @@
+ //!
+ //! O idioma é persistido em `%LOCALAPPDATA%\Vice Mods\lang.txt` (`en` ou `pt`).
+ 
++include!("ru.rs");
+ use std::sync::atomic::{AtomicU8, Ordering};
+ 
+ #[derive(Clone, Copy, PartialEq, Eq, Debug)]
+ pub enum Lang {
+     En,
++    Ru,
+     Pt,
+ }
+ 
+@@ -20,12 +22,14 @@ impl Lang {
+     pub fn code(self) -> &'static str {
+         match self {
+             Self::En => "en",
++            Self::Ru => "ru",
+             Self::Pt => "pt",
+         }
+     }
+ 
+     pub fn from_code(code: &str) -> Option<Self> {
+         match code.trim().to_ascii_lowercase().as_str() {
++            "ru" => Some(Self::Ru),
+             "en" | "english" | "inglês" | "ingles" => Some(Self::En),
+             "pt" | "pt-br" | "português" | "portugues" => Some(Self::Pt),
+             _ => None,
+@@ -35,6 +39,7 @@ impl Lang {
+     pub fn label(self) -> &'static str {
+         match self {
+             Self::En => "EN",
++            Self::Ru => "RU",
+             Self::Pt => "PT",
+         }
+     }
+@@ -45,6 +50,7 @@ static LANG: AtomicU8 = AtomicU8::new(0); // 0 = En (principal), 1 = Pt
+ pub fn lang() -> Lang {
+     match LANG.load(Ordering::Relaxed) {
+         1 => Lang::Pt,
++        2 => Lang::Ru,
+         _ => Lang::En,
+     }
+ }
+@@ -54,6 +60,7 @@ pub fn set_lang(lang: Lang) {
+         match lang {
+             Lang::En => 0,
+             Lang::Pt => 1,
++            Lang::Ru => 2,
+         },
+         Ordering::Relaxed,
+     );
+@@ -67,7 +74,8 @@ pub fn set_lang(lang: Lang) {
+ /// contextos com ": ") são traduzidas pedaço a pedaço quando o texto inteiro
+ /// não casa (ex.: "Backup preservado em C:\…: Feche o jogo antes de …").
+ pub fn t(s: &str) -> String {
+-    if lang() == Lang::En {
++    if lang() != Lang::Pt {
++        if lang()==Lang::Ru && russian(s)!=s {return russian(s).to_owned();}
+         if let Some(en) = translate_one(s) {
+             return en;
+         }
+@@ -141,7 +149,8 @@ fn translate_group(s: &str) -> Option<String> {
+ /// em inglês os termos padronizados de dependência/destino/conflito. O texto
+ /// que não casa nenhuma frase continua no original (dado do site).
+ pub fn data(s: &str) -> String {
+-    if lang() != Lang::En {
++    if lang() == Lang::Ru { return t(s); }
++    if lang() == Lang::Pt {
+         return s.to_owned();
+     }
+     let exact = t(s);
+@@ -239,6 +248,7 @@ fn match_template(s: &str) -> Option<String> {
+             continue;
+         }
+         let mut out = String::new();
++        let en = if lang()==Lang::Ru {russian(en)} else {*en};
+         for (i, part) in en.split("{}").enumerate() {
+             out.push_str(part);
+             if let Some(cap) = captures.get(i) {
+@@ -283,7 +293,7 @@ fn lookup(s: &str) -> Option<&'static str> {
+     TABLE
+         .iter()
+         .find(|(pt, _)| *pt == s)
+-        .map(|(_, en)| *en)
++        .map(|(_, en)| if lang()==Lang::Ru {russian(en)} else {*en})
+ }
+ 
+ /// Traduz e formata. Uso: `tr!("{} arquivo(s)", n)`.
+diff --git a/src/library.rs b/src/library.rs
+index 0d469a3..b0085dc 100644
+--- a/src/library.rs
++++ b/src/library.rs
+@@ -539,6 +539,56 @@ fn list_tree(dir: &Path, out: &mut Vec<PathBuf>) -> Result<()> {
+     Ok(())
+ }
+ 
++#[path="local.rs"]
++pub mod local;
++fn supergta(root: &Path, used: &mut HashSet<String>) -> Result<Option<Row>> {
++    #[derive(Deserialize)]
++    struct Manifest {
++        schema: String, id: String, name: String, version: String,
++        entry: PathBuf, plugins: Vec<PathBuf>,
++    }
++    let live = Path::new("packages/superman");
++    let parked = Path::new(".vise-local-disabled/packages/superman");
++    let off = !safe_target(root,live)?.exists();
++    let base = if off { parked } else { live };
++    let stream = Path::new("mods/stream/superman");
++    let stored = Path::new(".vise-local-disabled/mods/stream/superman");
++    let assets = if off { stored } else { stream };
++    let manifest = base.join("vise.mod.json");
++    let path = safe_target(root, &manifest)?;
++    if !path.is_file() { return Ok(None); }
++    let Ok(data) = serde_json::from_slice::<Manifest>(&fs::read(path)?) else { return Ok(None) };
++    if data.schema != "vise.mod.v1" || data.id != "superman" || data.name != "SuperGTA" {
++        return Ok(None);
++    }
++    let mut found = Vec::new();
++    for folder in [base, assets] {
++        let dir = safe_target(root, folder)?;
++        if dir.is_dir() { list_tree(&dir, &mut found)?; }
++    }
++    for extra in ["superman_settings.ini", "scripts/.data/superman.json"] {
++        let path = safe_target(root, Path::new(extra))?;
++        if path.is_file() { found.push(path); }
++    }
++    let mut files: Vec<_> = found.iter().filter_map(|p| p.strip_prefix(root).ok())
++        .filter(|p| !used.contains(&path_key(p))).map(Path::to_owned).collect();
++    if files.is_empty() { return Ok(None); }
++    let mut required = vec![manifest];
++    for part in std::iter::once(&data.entry).chain(data.plugins.iter()) {
++        if safe_relative(part).is_err() { return Ok(None); }
++        required.push(base.join(part));
++    }
++    let complete = required.iter().all(|p| files.contains(p)) && files.iter().any(|p| p.starts_with(assets));
++    files.sort_by_key(|p| (required.iter().position(|q| q == p).unwrap_or(100), p.clone()));
++    used.extend(files.iter().map(|p| path_key(p)));
++    Ok(Some(Row {
++        title: format!("SuperGTA v{}", data.version),
++        origin: local::SUPER,
++        status: if !complete || !safe_target(root,assets)?.is_dir() || (!off && safe_target(root,parked)?.exists()) || safe_target(root,if off {stream}else{stored})?.exists() { Status::Partial } else if off {Status::Disabled} else {Status::Enabled},
++        files, id: None, can_register: false, reversible: false,
++    }))
++}
++
+ pub fn inspect(runner: &Runner) -> Result<Vec<Row>> {
+     let mut rows = vec![];
+     let mut used = HashSet::new();
+@@ -561,6 +611,9 @@ pub fn inspect(runner: &Runner) -> Result<Vec<Row>> {
+             rows.push(row);
+         }
+     }
++    if let Some(row) = supergta(&runner.engine, &mut used)? {
++        rows.push(row);
++    }
+     let mut contractor = contractor_files(runner)?;
+     contractor.retain(|p| !used.contains(&path_key(p)));
+     if !contractor.is_empty() {
+@@ -675,6 +728,9 @@ pub fn inspect(runner: &Runner) -> Result<Vec<Row>> {
+                 }
+             }
+             for ((title, off), files) in groups {
++                if files.iter().all(|p| path_key(p) == path_key(Path::new("mods/stream/README.txt"))) {
++                    continue;
++                }
+                 let can_register = base == &runner.engine
+                     && !off
+                     && !files.iter().any(|path| package::loader_file(path));
+@@ -721,6 +777,7 @@ pub fn inspect(runner: &Runner) -> Result<Vec<Row>> {
+             });
+         }
+     }
++    local::group(&runner.engine,&mut rows)?;
+     rows.sort_by_key(|row| row.title.to_lowercase());
+     Ok(rows)
+ }
+diff --git a/src/local.rs b/src/local.rs
+new file mode 100644
+index 0000000..e73e59c
+--- /dev/null
++++ b/src/local.rs
+@@ -0,0 +1,228 @@
++use super::*;
++const STASH: &str = ".vise-local-disabled";
++const SINGLE: &[&str] = &[
++    "mods/worldsmith.dll",
++    "mods/carswap.dll",
++    "scripts/agiis_euphoria.luau",
++    "plugins/ArrestNPC.asi",
++    "plugins/Backfire.asi",
++    "plugins/callVCPD.asi",
++    "plugins/GunEcho.asi",
++    "plugins/MuzzleFlash.asi",
++    "plugins/NativeQuit.asi",
++    "plugins/NpcCrimeReport.asi",
++    "plugins/Penetration.asi",
++    "plugins/PoliceAiFix.asi",
++    "plugins/PursuitDispatch.asi",
++    "plugins/RealisticDamage.asi",
++];
++const PACKAGE: &str = "packages/superman";
++const STREAM: &str = "mods/stream/superman";
++const LOCAL: &str = "Local mod";
++pub const SUPER: &str = "VISE package";
++fn parked(p: &str) -> PathBuf {
++    Path::new(STASH).join(p)
++}
++pub fn local(r: &Row) -> bool {
++    r.id.is_none() && matches!(r.origin, LOCAL | SUPER)
++}
++fn exists(root: &Path, p: &Path) -> Result<bool> {
++    Ok(safe_target(root, p)?.try_exists()?)
++}
++pub(super) fn group(root: &Path, rows: &mut Vec<Row>) -> Result<()> {
++    if !root.join("vodka-continued.exe").is_file() {
++        return Ok(());
++    }
++    for &file in SINGLE {
++        let p = Path::new(file);
++        let off = parked(file);
++        let on = exists(root, p)?;
++        let disabled = exists(root, &off)?;
++        if !on && !disabled {
++            continue;
++        }
++        let name = p.file_stem().unwrap().to_string_lossy().to_string();
++        let mut files = vec![];
++        if on {
++            files.push(p.to_owned());
++        }
++        if disabled {
++            files.push(off);
++        }
++        if rows
++            .iter()
++            .any(|r| r.id.is_some() && r.files.iter().any(|q| q == p))
++        {
++            continue;
++        }
++        rows.retain(|r| {
++            if r.id.is_none()
++                && r.status == Status::Enabled
++                && r.title.eq_ignore_ascii_case(&name)
++                && r.files
++                    .iter()
++                    .all(|q| q == p || q.starts_with(p.with_extension("")))
++            {
++                files.extend(r.files.iter().filter(|q| *q != p).cloned());
++                false
++            } else {
++                true
++            }
++        });
++        for ext in ["ini", "log"] {
++            let config = p.with_extension(ext);
++            if exists(root, &config)? && !files.contains(&config) {
++                files.push(config);
++            }
++        }
++        files.sort();
++        rows.push(Row {
++            title: name,
++            origin: LOCAL,
++            status: match (on, disabled) {
++                (true, true) => Status::Partial,
++                (true, false) => Status::Enabled,
++                _ => Status::Disabled,
++            },
++            files,
++            id: None,
++            can_register: false,
++            reversible: false,
++        });
++    }
++    Ok(())
++}
++pub fn toggle(runner: &Runner, expected: &Row) -> Result<()> {
++    ensure!(
++        local(expected) && expected.status != Status::Partial,
++        "Refresh and check duplicate files."
++    );
++    ensure!(runner.engine.join("vodka-continued.exe").is_file(), "Wrong installation");
++    let _guard = write_lock(runner)?;
++    let root = &runner.engine;
++    ensure!(
++        root.join("vodka-continued.exe").is_file(),
++        "Wrong installation"
++    );
++    let current = inspect(runner)?;
++    ensure!(
++        current.iter().any(|r| local(r)
++            && r.title == expected.title
++            && r.status == expected.status
++            && r.origin == expected.origin
++            && r.files == expected.files),
++        "State changed. Refresh."
++    );
++    let enable = expected.status == Status::Disabled;
++    let mut keys = if expected.origin == SUPER {
++        vec![PACKAGE, STREAM]
++    } else {
++        vec![
++            *SINGLE
++                .iter()
++                .find(|f| Path::new(f).file_stem().unwrap() == expected.title.as_str())
++                .context("Unknown plugin")?,
++        ]
++    };
++    if enable {
++        keys.reverse();
++    }
++    let mut moves = Vec::new();
++    for key in keys {
++        let live = safe_target(root, Path::new(key))?;
++        let inactive = safe_target(root, &parked(key))?;
++        let (src, dst) = if enable {
++            (inactive, live)
++        } else {
++            (live, inactive)
++        };
++        ensure!(
++            if expected.origin == SUPER {
++                src.is_dir()
++            } else {
++                src.is_file()
++            },
++            "Missing source: {}",
++            src.display()
++        );
++        ensure!(
++            !dst.try_exists()?,
++            "Destination occupied: {}",
++            dst.display()
++        );
++        fs::create_dir_all(dst.parent().unwrap())?;
++        moves.push((src, dst));
++    }
++    // Windows rename must never replace a file created between the check and move.
++    #[cfg(windows)]
++    fn move_once(src: &Path, dst: &Path) -> io::Result<()> {
++        use std::os::windows::ffi::OsStrExt;
++        #[link(name = "kernel32")]
++        unsafe extern "system" {
++            fn MoveFileW(src: *const u16, dst: *const u16) -> i32;
++        }
++        let wide = |p: &Path| p.as_os_str().encode_wide().chain([0]).collect::<Vec<_>>();
++        let (a, b) = (wide(src), wide(dst));
++        if unsafe { MoveFileW(a.as_ptr(), b.as_ptr()) } == 0 {
++            Err(io::Error::last_os_error())
++        } else {
++            Ok(())
++        }
++    }
++    #[cfg(not(windows))]
++    fn move_once(_: &Path, _: &Path) -> io::Result<()> {
++        Err(io::ErrorKind::Unsupported.into())
++    }
++    for (i, (a, b)) in moves.iter().enumerate() {
++        if let Err(e) = move_once(a, b) {
++            for (old, new) in moves[..i].iter().rev() {
++                move_once(new, old).with_context(|| {
++                    format!("Rollback failed: {} -> {}", new.display(), old.display())
++                })?;
++            }
++            return Err(e.into());
++        }
++    }
++    Ok(())
++}
++
++#[cfg(test)]
++#[test]
++#[ignore]
++fn local_roundtrip() -> Result<()> {
++    let path = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
++        .parent()
++        .unwrap()
++        .join("toggle-fixture");
++    ensure!(
++        path.join("userdata/saves/test.sav").is_file()
++            && fs::metadata(path.join("vodka-continued.exe"))?.len() == 0,
++        "fixture only"
++    );
++    let r = Runner::open(&path)?;
++    for state in [Status::Enabled, Status::Disabled] {
++        let rows: Vec<_> = inspect(&r)?.into_iter().filter(local).collect();
++        assert_eq!(rows.len(), 15);
++        for row in rows {
++            assert_eq!(row.status, state);
++            if row.origin == SUPER {
++                assert_eq!(row.files.len(), 200);
++            }
++            toggle(&r, &row)?;
++            let refreshed = inspect(&r)?;
++            let next = refreshed.iter().find(|q| q.title == row.title).unwrap();
++            assert_ne!(next.status, state);
++            assert!(local(next));
++            assert_eq!(
++                next.status,
++                if state == Status::Enabled {
++                    Status::Disabled
++                } else {
++                    Status::Enabled
++                }
++            );
++            println!("{} {:?}", next.title, next.status);
++        }
++    }
++    Ok(())
++}
+diff --git a/src/main.rs b/src/main.rs
+index 11dd69a..7da1473 100644
+--- a/src/main.rs
++++ b/src/main.rs
+@@ -28,7 +28,7 @@ use std::{
+     sync::mpsc::{self, Receiver, TryRecvError},
+ };
+ 
+-const TITLE: &str = "VIse Manager";
++const TITLE: &str = "VIse Manager 0.4.2 (Local+ Unicode)";
+ 
+ fn prefs_path() -> Option<PathBuf> {
+     std::env::var_os("LOCALAPPDATA")
+@@ -52,14 +52,14 @@ fn saved_runner() -> Option<Runner> {
+ }
+ 
+ fn lang_path() -> Option<PathBuf> {
+-    std::env::var_os("LOCALAPPDATA").map(|path| PathBuf::from(path).join("Vice Mods").join("lang.txt"))
++    std::env::var_os("LOCALAPPDATA").map(|path| PathBuf::from(path).join("Vice Mods").join("local-lang.txt"))
+ }
+ 
+ fn saved_lang() -> i18n::Lang {
+     lang_path()
+         .and_then(|path| fs::read_to_string(path).ok())
+         .and_then(|code| i18n::Lang::from_code(&code))
+-        .unwrap_or(i18n::Lang::En)
++        .unwrap_or(i18n::Lang::Ru)
+ }
+ 
+ fn remember_lang(lang: i18n::Lang) -> Result<()> {
+@@ -1161,7 +1161,19 @@ impl App {
+                 {
+                     self.open_package(ui.ctx(), path);
+                 }
+-                if ui::button(ui, "IMPORTAR MOD", ui::Kind::Primary, enabled, f32::NAN).clicked()
++                let import_button = ui::button(ui, "IMPORTAR MOD", ui::Kind::Primary, enabled, f32::NAN)
++                    .on_hover_text(if self.lang==i18n::Lang::Ru {"Правая кнопка мыши — кодировка старых ZIP"} else {"Right click for legacy ZIP encoding"});
++                import_button.context_menu(|ui| {
++                    let ru=self.lang==i18n::Lang::Ru;
++                    ui.label(if ru {"Старые ZIP без UTF-8"} else {"Legacy ZIP without UTF-8"});
++                    for (id,name) in [if ru {"Авто"}else{"Auto"},"DOS (CP866)","Windows-1251","CP437"].iter().enumerate() {
++                        if ui.selectable_label(package::archives::encoding()==id as u8,*name).clicked(){
++                            package::archives::set_encoding(id as u8);
++                            ui.close();
++                        }
++                    }
++                });
++                if import_button.clicked()
+                     && let Some(path) = rfd::FileDialog::new()
+                         .set_title(tr!("Importar mod"))
+                         .add_filter(
+@@ -1202,10 +1214,11 @@ impl App {
+                 ui.add_space(2.0);
+                 let next = match self.lang {
+                     i18n::Lang::En => i18n::Lang::Pt,
+-                    i18n::Lang::Pt => i18n::Lang::En,
++                    i18n::Lang::Pt => i18n::Lang::Ru,
++                    i18n::Lang::Ru => i18n::Lang::En,
+                 };
+                 let lang_button = ui::button(ui, self.lang.label(), ui::Kind::Default, true, f32::NAN);
+-                if lang_button.on_hover_text("Idioma / Language").clicked() {
++                if lang_button.on_hover_text("Язык / Language / Idioma").clicked() {
+                     self.lang = next;
+                     i18n::set_lang(next);
+                     let _ = remember_lang(next);
+@@ -1317,6 +1330,10 @@ impl App {
+         ui: &egui::Ui,
+         row: &library::Row,
+     ) -> Option<&'a remote_catalog::Entry> {
++        if library::local::local(row) ||
++            row.files.iter().any(|p| p.ends_with("plugins/Backfire.asi")) {
++            return None;
++        }
+         let key = egui::Id::unique((
+             "local_catalog_id", runner.map(|r| &r.engine),
+             &row.id, &row.title, &row.files,
+@@ -1460,7 +1477,22 @@ impl App {
+             return;
+         };
+         let enabled = !busy;
+-        if row.id.is_none() && row.can_register {
++        if library::local::local(&row) {
++            let activate = row.status==Status::Disabled;
++            if row.status==Status::Partial {
++                ui::hint(ui,"Check missing or duplicate files.");
++            } else if self.game_open {
++                ui::hint(ui,"Close the game to change mods.");
++            } else if enabled && ui::big_button(ui,if activate {"ENABLE MOD"} else {"DISABLE MOD"},ui::Kind::Primary).clicked() {
++                let runner=self.runner.clone().unwrap();
++                let item=row.clone();
++                self.do_work(ui.ctx(),move || {
++                    library::local::toggle(&runner,&item)?;
++                    Ok(Finished::Updated(if activate {"Mod enabled."}else{"Mod disabled."}))
++                });
++            }
++            ui::hint(ui,"Settings and saves stay in place.");
++        } else if row.id.is_none() && row.can_register {
+             if enabled && ui::big_button(ui, "GERENCIAR MOD", ui::Kind::Primary).clicked()
+             {
+                 let runner = self.runner.clone().unwrap();
+@@ -1491,7 +1523,7 @@ impl App {
+             .as_ref()
+             .and_then(|id| self.confirm.as_ref().filter(|c| &c.id == id).map(|c| c.label));
+         ui.horizontal(|ui| {
+-            let label = if row.id.is_some() {
++            let label = if library::local::local(&row) {"LOCAL SWITCH"} else if row.id.is_some() {
+                 "GERENCIADO PELO VISE MANAGER"
+             } else if row.can_register {
+                 "INSTALADO FORA · PODE REGISTRAR"
+@@ -1530,7 +1562,13 @@ impl App {
+ 
+         ui::scroll("details").show(ui, |ui| {
+             ui.spacing_mut().item_spacing.y = 9.0;
+-            if let Some(entry) = Self::catalog_entry(&self.remote_catalog, self.runner.as_ref(), ui, &row) {
++            let native_info = library::local::local(&row) && row.origin != library::local::SUPER && !row.title.eq_ignore_ascii_case("Backfire");
++            let info = if native_info {
++                let mut original = row.clone();
++                original.origin = "Detectado";
++                Self::catalog_entry(&self.remote_catalog, self.runner.as_ref(), ui, &original)
++            } else { Self::catalog_entry(&self.remote_catalog, self.runner.as_ref(), ui, &row) };
++            if let Some(entry) = info {
+                 ui.push_id("remote_catalog", |ui| {
+                     if !entry.description.trim().is_empty() {
+                         ui::section(ui, "SOBRE O MOD");
+@@ -1710,7 +1748,7 @@ impl App {
+             ui::divider(ui);
+             ui::section(ui, "CONTEÚDO NA INSTALAÇÃO");
+             for (index, path) in row.files.iter().enumerate() {
+-                if row.files.len() > 8 && index == 8 {
++                if row.origin != library::local::SUPER && row.files.len() > 8 && index == 8 {
+                     ui::hint(ui, tr!("... e mais {} arquivos", row.files.len() - 8));
+                     break;
+                 }
+diff --git a/src/package.rs b/src/package.rs
+index 2fbd675..87938a4 100644
+--- a/src/package.rs
++++ b/src/package.rs
+@@ -425,11 +425,19 @@ fn checked(output: Output) -> Result<Output> {
+     Ok(output)
+ }
+ 
++#[path="archives.rs"]
++pub mod archives;
++
+ fn unpack(file: &Path, stage: &Path) -> Result<PathBuf> {
+     let archive = stage.join("archive").with_extension(extension(file));
+     fs::copy(file, &archive)?;
+     let content = stage.join("content");
+     fs::create_dir(&content)?;
++    match extension(file).as_str() {
++        "zip" => { archives::zip_file(&archive,&content)?; return Ok(content); }
++        "7z" => { archives::seven(&archive,&content)?; return Ok(content); }
++        _ => {}
++    }
+     let listing = checked(
+         tar()
+             .arg("-tf")
+@@ -1049,25 +1057,28 @@ mod tests {
+         let t = tempfile::tempdir().unwrap();
+         let payload = t.path().join("payload");
+         fs::create_dir_all(payload.join("plugins")).unwrap();
+-        fs::write(payload.join("plugins/Ação.asi"), b"fixture").unwrap();
+-        for format in ["zip", "7zip"] {
+-            let archive =
+-                t.path()
+-                    .join("probe")
+-                    .with_extension(if format == "zip" { "zip" } else { "7z" });
+-            let output = tar()
+-                .args(["--format", format, "-cf"])
+-                .arg(&archive)
+-                .arg("-C")
+-                .arg(&payload)
+-                .arg("plugins")
+-                .output()
+-                .unwrap();
+-            checked(output).unwrap();
++        let names=["Ação.asi","Acao.asi","Мой мод Ёж.asi","Україна.asi","東京.asi"];
++        for n in names { fs::write(payload.join("plugins").join(n),n.as_bytes()).unwrap(); }
++        for format in ["zip","7z"] {
++            let archive=t.path().join(format!("Сборка №1.{format}"));
++            if format=="zip" {
++                use std::io::Write;
++                let mut z=zip::ZipWriter::new(fs::File::create(&archive).unwrap());
++                for n in names {
++                    z.start_file(format!("plugins/{n}"),zip::write::SimpleFileOptions::default()).unwrap();
++                    z.write_all(n.as_bytes()).unwrap();
++                }
++                z.finish().unwrap();
++            } else {
++                sevenz_rust2::compress_to_path(&payload,&archive).unwrap();
++            }
+             let pkg = Package::open(&archive).unwrap();
+             let files = pkg.plan(Destination::Auto, true).unwrap();
+-            assert_eq!(files[0].to, Path::new("plugins").join("Ação.asi"));
+-            assert_eq!(fs::read(&files[0].from).unwrap(), b"fixture");
++            assert_eq!(files.len(),names.len());
++            for n in names {
++                let f=files.iter().find(|f| f.to==Path::new("plugins").join(n)).unwrap();
++                assert_eq!(fs::read(&f.from).unwrap(), n.as_bytes());
++            }
+         }
+         // A minimal RAR4 archive with one stored, inert file.
+         let hex = "526172211a0700cf907300000d00000000000000973e7400803100070000000700000002ee40e505000021501430110020000000706c7567696e732f70726f62652e6173696669787475726504b07b00000700";
+diff --git a/src/ru.rs b/src/ru.rs
+new file mode 100644
+index 0000000..a15a565
+--- /dev/null
++++ b/src/ru.rs
+@@ -0,0 +1,492 @@
++fn russian(en: &str) -> &str {
++    match en {
++        "LIBRARY" => "МОДЫ",
++        "LOGS" => "ЖУРНАЛЫ",
++        "INSTALLATION LOGS" => "ЖУРНАЛЫ СБОРКИ",
++        "REFRESH" => "ОБНОВИТЬ",
++        "DEPENDENCIES" => "ЗАВИСИМОСТИ",
++        "IMPORT FOLDER" => "ИЗ ПАПКИ",
++        "IMPORT MOD" => "ИМПОРТ",
++        "Import mod" => "Импорт мода",
++        "Import mod folder" => "Импорт из папки",
++        "CHANGE INSTALLATION" => "СМЕНИТЬ СБОРКУ",
++        "INSTALLATION ACTIVE" => "СБОРКА ВЫБРАНА",
++        "NO INSTALLATION" => "НЕТ СБОРКИ",
++        "SELECT THE GAME FOLDER" => "ВЫБЕРИТЕ ПАПКУ ИГРЫ",
++        "SELECT THE INSTALLATION" => "ВЫБЕРИТЕ СБОРКУ",
++        "Point to the Larp More Better or Vodka folder via CHANGE INSTALLATION." => "Нажмите «Сменить сборку» и укажите папку Larp More Better или VODKA.",
++        "CONTEXT" => "СВЕДЕНИЯ",
++        "READ-ONLY" => "ТОЛЬКО ЧТЕНИЕ",
++        "THE CONTRACTOR" => "THE CONTRACTOR",
++        "MANAGE THE CONTRACTOR" => "УПРАВЛЯТЬ THE CONTRACTOR",
++        "MANAGE MOD" => "ВЗЯТЬ ПОД УПРАВЛЕНИЕ",
++        "You can now enable or disable this mod here." => "Теперь здесь можно включать и отключать мод.",
++        "Select a mod in the list to see files, dependencies and actions." => "Выберите мод, чтобы увидеть его файлы, зависимости и доступные действия.",
++        "Select a mod. Enable, disable and delete live here, apart from the files." => "Выберите мод для включения, отключения или удаления.",
++        "No mods detected." => "Моды не обнаружены.",
++        "No results." => "Ничего не найдено.",
++        "Processing files…" => "Обработка файлов…",
++        "Search mod or file" => "Поиск мода или файла",
++        "{} FILE(S)" => "ФАЙЛОВ — {}",
++        "{} FILES" => "ФАЙЛОВ — {}",
++        "Last log: {problem}" => "Последний журнал — {problem}",
++        "Enabled" => "Включён",
++        "Disabled" => "Отключён",
++        "Incomplete" => "Неполный",
++        "Managed" => "Управляемый",
++        "Detected" => "Обнаружен",
++        "Loader" => "Загрузчик",
++        "Detected in root" => "В корне сборки",
++        "ReShade add-on" => "Дополнение ReShade",
++        "MANAGED BY VISE MANAGER" => "ПОД УПРАВЛЕНИЕМ VISE MANAGER",
++        "INSTALLED OUTSIDE · CAN REGISTER" => "УСТАНОВЛЕН ВРУЧНУЮ · ДОСТУПНА РЕГИСТРАЦИЯ",
++        "INSTALLED OUTSIDE THE MANAGER" => "УСТАНОВЛЕН ВРУЧНУЮ",
++        "Registers its own files so the manager can enable and disable them." => "Регистрация файлов позволит включать и отключать мод.",
++        "This mod was installed outside the manager. Files are listed but not modified." => "Мод установлен вручную. Файлы доступны только для просмотра.",
++        "ENABLE MOD" => "ВКЛЮЧИТЬ МОД",
++        "DISABLE MOD" => "ОТКЛЮЧИТЬ МОД",
++        "DELETE MOD" => "УДАЛИТЬ МОД",
++        "CONFIRM DELETION" => "ПОДТВЕРДИТЬ УДАЛЕНИЕ",
++        "Enable" => "Включить",
++        "ABOUT THE MOD" => "О МОДЕ",
++        "FEATURES" => "ВОЗМОЖНОСТИ",
++        "CONTROLS" => "УПРАВЛЕНИЕ",
++        "INSTALLATION" => "УСТАНОВКА",
++        "AUTHOR REQUIREMENTS" => "ТРЕБОВАНИЯ АВТОРА",
++        "COMPATIBILITY" => "СОВМЕСТИМОСТЬ",
++        "CONFIGURATION" => "НАСТРОЙКИ",
++        "CREDITS" => "АВТОРЫ",
++        "NOTES" => "ЗАМЕТКИ",
++        "CATALOG REQUIREMENTS" => "ТРЕБОВАНИЯ КАТАЛОГА",
++        "REPORTED CONFLICTS" => "ИЗВЕСТНЫЕ КОНФЛИКТЫ",
++        "Delete" => "Удалить",
++        "Confirm" => "Подтвердить",
++        "Disable" => "Отключить",
++        "Delete permanently" => "Удалить навсегда",
++        "MAIN ACTION" => "ОСНОВНОЕ ДЕЙСТВИЕ",
++        "DELETE" => "УДАЛИТЬ",
++        "Disable before deleting." => "Перед удалением отключите мод.",
++        "Removes the registry entry and stored files. The game is unchanged." => "Удаляет запись и файлы из хранилища. Игра останется без изменений.",
++        "Available after disabling the mod." => "Доступно после отключения мода.",
++        "Unavailable: not all files are stored." => "В хранилище есть не все файлы.",
++        "Click again to confirm. The game must be closed." => "Закройте игру и нажмите ещё раз для подтверждения.",
++        "Click again to delete: the manifest, stored files and mod documentation will be removed. The game is not modified." => "Повторное нажатие удалит манифест, сохранённые файлы и документацию мода. Игра останется без изменений.",
++        "DOCUMENTATION" => "ДОКУМЕНТАЦИЯ",
++        "DOCUMENTATION AND LICENSES ({})" => "ДОКУМЕНТАЦИЯ И ЛИЦЕНЗИИ ({})",
++        "COPY DOCUMENTATION PATH" => "КОПИРОВАТЬ ПУТЬ К ДОКУМЕНТАЦИИ",
++        "COPY PATH" => "КОПИРОВАТЬ ПУТЬ",
++        "COPY LOG" => "КОПИРОВАТЬ ЖУРНАЛ",
++        "COPY TREE" => "КОПИРОВАТЬ ДЕРЕВО",
++        "LIBRARY CONFLICTS ({})" => "КОНФЛИКТЫ МОДОВ ({})",
++        "INSTALL DEPENDENCY" => "УСТАНОВИТЬ ЗАВИСИМОСТЬ",
++        "INSTALL MOD" => "УСТАНОВИТЬ МОД",
++        "DOWNLOAD {}" => "СКАЧАТЬ {}",
++        "VISE not detected. NMVI uses VISE 0.7.1 in the author's tested environment." => "VISE не найден. Автор проверял NMVI с VISE 0.7.1.",
++        "The author documents standard Vodka. Confirm it works in this installation." => "Автор описывает обычную VODKA. Проверьте совместимость со сборкой.",
++        "The Larp More Better env.ini will get LARP_PLUGIN_HOST=ViceHook.dll. VISE keeps its current proxy." => "В env.ini Larp More Better появится LARP_PLUGIN_HOST=ViceHook.dll. Прокси VISE сохранится.",
++        "DELETION · REGISTRY {}" => "УДАЛЕНИЕ · ЗАПИСЬ {}",
++        "MANIFEST  {}" => "МАНИФЕСТ {}",
++        "FILES STORED IN DISABLED/ ({})" => "ФАЙЛЫ В DISABLED/ ({})",
++        "TREE OF WHAT WILL BE DELETED" => "ДЕРЕВО УДАЛЯЕМЫХ ФАЙЛОВ",
++        "CONTENT IN THE INSTALLATION" => "ФАЙЛЫ В СБОРКЕ",
++        "Files still in the installation will not be deleted:" => "Эти файлы в сборке останутся на месте",
++        "File is still in the installation (mod active)" => "Файл используется активным модом",
++        "... and {} more files" => "…ещё файлов — {}",
++        "Save deletion tree (.json)" => "Сохранить список удаления (.json)",
++        "Deletion tree saved to {}" => "Список удаления сохранён в {}",
++        "Could not save {}" => "Не удалось сохранить {}",
++        "Mod removed from the manager: registry, stored files and documentation deleted. No game file was touched." => "Запись, файлы в хранилище и документация удалены. Файлы игры сохранены.",
++        "ZIP stored at {}" => "Архив ZIP сохранён в {}",
++        "{} · SHA-256 VERIFIED" => "{} · SHA-256 ПРОВЕРЕН",
++        "REVIEW IMPORT" => "ПРОВЕРКА ИМПОРТА",
++        "MOD NAME" => "НАЗВАНИЕ МОДА",
++        "MOD LOCATION (FILES WITHOUT A DEFINED FOLDER)" => "ПАПКА ДЛЯ ФАЙЛОВ БЕЗ УКАЗАННОГО ПУТИ",
++        "INSTALLATION TEXT (OPTIONAL — PASTE THE INSTALLATION: HERE)" => "ИНСТРУКЦИЯ ПО УСТАНОВКЕ (НЕОБЯЗАТЕЛЬНО)",
++        "Ex.: Installation: copy QuickArsenal.asi into your mods folder next to ViceHook.dll…" => "Например, скопируйте QuickArsenal.asi в mods рядом с ViceHook.dll…",
++        "Text read from {} in the package (you can overwrite it above)." => "Текст из {} в архиве. Его можно изменить выше.",
++        "Installation text says: {}." => "По инструкции — {}.",
++        "read from {}" => "Источник — {}",
++        "read from the installation text" => "из инструкции",
++        "recognized by ZIP hash" => "по хешу ZIP",
++        "recognized by the package files" => "по файлам пакета",
++        "recognized by the package name" => "по названию пакета",
++        "recognized by the folder" => "по папке",
++        "LC entry {} ({}) — {}\nDeclared dependencies: {}\nIndicated destination: {}\nReported conflicts: {}" => "Карточка LC {} ({}) — {}\nЗависимости — {}\nПапка — {}\nКонфликты — {}",
++        "Destination indicated by entry {}: {} (suggestion)." => "Карточка {} рекомендует путь {}.",
++        "Mod destination ({}): {}" => "Папка мода ({}) — {}",
++        "Entry {} requires VISE, which was not detected in this installation (or in the package). Install VISE first." => "Для {} нужен VISE. Сначала установите его.",
++        "Entry {} requires ViceHook/ViceMenu, which were not detected in this installation (or in the package)." => "Для {} требуется ViceHook или ViceMenu. Они не найдены.",
++        "Entry {} is a Kerosene add-on/plugin, but Kerosene.asi was not found in mods or plugins." => "Для {} нужен Kerosene.asi в mods или plugins.",
++        "MOD LOADER (VISE OR VICEHOOK)" => "ЗАГРУЗЧИК МОДОВ (VISE ИЛИ VICEHOOK)",
++        "VISE — .asi in plugins/ and .luau in scripts/ (loads ViceHook/SHVI through its bridge)" => "VISE — .asi в plugins/, .luau в scripts/, поддержка ViceHook/SHVI",
++        "ViceHook — .asi/.dll in mods/ (with ViceMenu.asi or Kerosene)" => "ViceHook — .asi и .dll в mods/ с ViceMenu.asi или Kerosene",
++        "Keep the automatic folder (package layout)" => "Сохранить структуру пакета",
++        "This mod's loader: {} — {}" => "Загрузчик мода — {} · {}",
++        "This mod's loader: not identified (VISE or ViceHook)." => "Не удалось определить загрузчик VISE или ViceHook.",
++        "Detected mod loader: {} — .asi in {}, .luau in {}, .lua in mods/scripts/<mod>/" => "Загрузчик {} — .asi в {}, .luau в {}, .lua в mods/scripts/<mod>/",
++        "Detected mod loader: {} — {} file(s) outside the conventional folder (e.g.: {} should go to {})" => "Загрузчик {} — файлов вне обычной папки — {}. Например, {} следует перенести в {}",
++        "File outside the {} folder: {} should be in {}" => "Вне папки {} — файл {} должен находиться в {}",
++        "This is a VISE mod, but the installation only has ViceHook. VISE loads ViceHook .asi plugins, but check whether VISE needs to be installed." => "Мод для VISE, но установлен только ViceHook. Проверьте необходимость VISE.",
++        "This is a ViceHook mod, but the installation only has VISE. ViceHook.dll + ViceMenu.asi may be needed in the mods/ folder." => "Мод для ViceHook, но установлен только VISE. Возможно, нужны ViceHook.dll и ViceMenu.asi в mods/.",
++        "The mod loader (just below) sets the default folder (VISE: plugins/; ViceHook: mods/). This combo forces a single folder for files without a folder." => "Обычно VISE использует plugins/, а ViceHook — mods/. Этот выбор задаёт общую папку для файлов без пути.",
++        "Detected mod loader" => "Обнаруженный загрузчик",
++        "Files without a folder: {}" => "Файлы без папки — {}",
++        "The installation text mentions ViceHook/ViceMenu/Kerosene." => "В инструкции упомянут ViceHook, ViceMenu или Kerosene.",
++        "The installation text mentions VISE." => "В инструкции упомянут VISE.",
++        "The text tells you to copy to the 'plugins' folder (VISE)." => "По инструкции нужна папка plugins (VISE).",
++        "The text tells you to copy to the 'mods' folder (ViceHook)." => "По инструкции нужна папка mods (ViceHook).",
++        "The text tells you to copy to the 'scripts' folder (VISE Luau)." => "По инструкции нужна папка scripts (VISE Luau).",
++        "The package contains VISE core files (vise_core.dll/VISE Luau)." => "В пакете найдено ядро VISE.",
++        "The package contains ViceHook files (ViceHook.dll/ViceMenu.asi)." => "В пакете найдены файлы ViceHook.",
++        "The package contains Kerosene.asi (the ViceHook menu)." => "В пакете есть Kerosene.asi.",
++        "The package already has a 'plugins/' folder (VISE)." => "В пакете уже есть plugins/ (VISE).",
++        "The package already has a 'mods/' folder (ViceHook)." => "В пакете уже есть mods/ (ViceHook).",
++        "The package already has a 'scripts/' folder for .lua (ViceMenu Lua mods)." => "В пакете есть scripts/ для .lua (ViceMenu).",
++        "The package already has a 'scripts/' folder for .luau (VISE)." => "В пакете есть scripts/ для .luau (VISE).",
++        "The package name mentions VISE." => "В названии указан VISE.",
++        "The package name mentions ViceHook/ViceMenu/Kerosene." => "В названии указан ViceHook, ViceMenu или Kerosene.",
++        "The catalog entry declares VISE." => "В каталоге указан VISE.",
++        "The catalog entry declares ViceHook/Kerosene." => "В каталоге указан ViceHook или Kerosene.",
++        "The installation has VISE active." => "В сборке активен VISE.",
++        "The installation has ViceHook active." => "В сборке активен ViceHook.",
++        "CANCEL" => "ОТМЕНА",
++        "Select ZIP, 7Z, RAR, TAR or a folder." => "Выберите ZIP, 7Z, RAR, TAR или папку.",
++        "Automatic" => "Автоматически",
++        "LOG VIEWER" => "ПРОСМОТР ЖУРНАЛОВ",
++        "Run the game once with the mod enabled and use REFRESH." => "Запустите игру с модом и нажмите «Обновить».",
++        "NO LOGS" => "НЕТ ЖУРНАЛОВ",
++        "Select the installation to read loader logs." => "Выберите сборку для просмотра журналов.",
++        "REFRESH LOGS" => "ОБНОВИТЬ ЖУРНАЛЫ",
++        "{} ERROR LINES" => "СТРОК С ОШИБКАМИ — {}",
++        "NO OBVIOUS ERROR" => "ЯВНЫХ ОШИБОК НЕТ",
++        "FILE" => "ФАЙЛ",
++        "Choose a file on the left. The failure usually names the .asi, .dll or script." => "Выберите файл слева. В ошибке часто указано имя .asi, .dll или скрипта.",
++        "No obvious error line in this file." => "Явных ошибок в файле нет.",
++        "ERROR CLUES ({})" => "ВОЗМОЖНЫЕ ОШИБКИ ({})",
++        "{} ERROR(S) · {}" => "ОШИБОК — {} · {}",
++        "Large file: the start and end are shown; the middle was omitted." => "Большой файл. Показаны начало и конец.",
++        "Blocked: {}" => "Заблокировано — {}",
++        "{} FILES · DESTINATION NEXT TO THE ENGINE" => "ФАЙЛОВ — {} · РЯДОМ С ДВИЖКОМ",
++        "{} documents archived separately by the manager" => "Документов в отдельном архиве — {}",
++        "Marina requires ViceHook. The DLL was not found in mods." => "Для Marina нужен ViceHook. В mods нет его DLL.",
++        "Agii's Euphoria and Brutal Fistfights VI: the author recommends turning off Better Fist Fights in Euphoria." => "При установке Brutal Fistfights VI автор советует отключить Better Fist Fights в Agii's Euphoria.",
++        "Agii's Euphoria and GoreVI: blood and slow motion may overlap. Disable the duplicate effect in one of them." => "Euphoria и GoreVI могут одновременно менять кровь и замедление времени. Отключите повторяющийся эффект.",
++        "Luau files in scripts: VISE was not detected in this installation." => "В scripts есть Luau, но VISE не найден.",
++        "CalyMenu and ViceMenu both use F4 and RB + left. Change the shortcuts." => "CalyMenu и ViceMenu используют F4 и RB + влево. Измените назначение.",
++        "CalyMenu requires ViceHook 0.9.0+ and game 1.0.2.1. Preserve CalyMenu.ini." => "Для CalyMenu нужны ViceHook 0.9.0+ и игра 1.0.2.1. Сохраните CalyMenu.ini.",
++        "Check VODKA and enable_overlay = true in vise.ini. ViceDealerships recommends VISE 0.7.1+." => "Проверьте VODKA и enable_overlay = true в vise.ini. Для ViceDealerships рекомендуется VISE 0.7.1+.",
++        "Check compatibility between iFruit Store and Doloresgotchi before enabling both." => "Проверьте совместимость iFruit Store с Doloresgotchi.",
++        "Make sure Kerosene Body Shape is off before using another body editor." => "Перед запуском другого редактора тела отключите Kerosene Body Shape.",
++        "Make sure Dynamic Weather Fix is disabled in the launcher." => "Отключите Dynamic Weather Fix в лаунчере.",
++        "Console content or external package. Select only the PC variant." => "Выберите версию для ПК вместо консольного или внешнего пакета.",
++        "Controller Icons and Menyoo DX12 both use dxgi.dll: check the chaining/backup of the existing proxy." => "Controller Icons и Menyoo DX12 используют dxgi.dll. Проверьте подключение и резервную копию.",
++        "DeadVice is an SHVI variant with its own xinput1_4.dll and should not be placed alongside VISE without review. Choose one loader." => "DeadVice использует собственную xinput1_4.dll. Выберите один загрузчик, DeadVice или VISE.",
++        "Choose only one Octane variant, standalone (DLL) or ViceHook (ASI)." => "Выберите один вариант Octane — DLL или ASI.",
++        "This package requires an external tool or changes to game data. Direct copy is not supported." => "Пакет требует отдельной программы или правки данных игры. Простое копирование не поддерживается.",
++        "mods/scripts/vicejobs/main.lua is missing. Check the ViceJobs inner ZIP." => "Нет mods/scripts/vicejobs/main.lua. Проверьте вложенный архив ViceJobs.",
++        "GrooveAnywhere requires VISE 0.7.1 or higher according to the author." => "Для GrooveAnywhere нужен VISE 0.7.1+.",
++        "HDR Larp: if the launcher/fork already enables HDR (LARP_HDR=1) or built-in hdr_tonemap, the add-on steps aside; it needs ReShade 6.8.0+ with add-ons." => "HDR Larp требует ReShade 6.8.0+ с дополнениями. Если активен HDR или hdr_tonemap, дополнение уступит им управление.",
++        "There are two weather controls. Check the dynamic cycle and disable the duplicate fix." => "Погодой управляют два компонента. Проверьте динамический цикл и отключите дубликат.",
++        "There are two vise-vfs.ini configurations, in the root and in plugins. Keep only one configuration." => "Есть два vise-vfs.ini, в корне и plugins. Оставьте один.",
++        "There is an ifruit_store.dll (iFruit Store/Menyoo Store/Doloresgotchi): use only one mod that provides this file." => "Оставьте только один мод с ifruit_store.dll (iFruit Store, Menyoo Store или Doloresgotchi).",
++        "xinput1_4.dll already exists in the engine folder (loader proxy). Do not overwrite: disable/remove the current loader first." => "В папке движка уже есть xinput1_4.dll. Перед заменой отключите текущий загрузчик.",
++        "There is already another Skyline variant in the plan or installation. Use only one." => "Уже выбран другой вариант Skyline. Оставьте один.",
++        "Kerosene does not run Lua mods; for Lua (mods/scripts/<mod>/main.lua) you need ViceHook + ViceMenu in the same mods folder." => "Kerosene не запускает Lua. Для mods/scripts/<mod>/main.lua нужны ViceHook и ViceMenu в одной папке mods.",
++        "Leonida Map: avoid enabling together with Leonida Interactive Map; both alter the map." => "Leonida Map и Leonida Interactive Map одновременно меняют карту. Выберите один.",
++        "More than one Skyline variant is active. The author advises using only one." => "Активны несколько вариантов Skyline. Автор рекомендует оставить один.",
++        "Mandy Love and Vicky Love replace the same protagonist. Choose one variant." => "Mandy Love и Vicky Love заменяют одного персонажа. Выберите один мод.",
++        "Same plugin name in different locations: {} and {}. Larp may pick only one." => "Одинаковое имя у {} и {}. Larp может загрузить только один плагин.",
++        "MyRyde requires ViceHook 0.9.0+ and ViceMenu. The two loader files were not found together." => "MyRyde требует ViceHook 0.9.0+ и ViceMenu в одной папке.",
++        "MyRyde: enable Lua mods in ViceMenu, get in a car and honk to make it available." => "Для MyRyde включите Lua в ViceMenu, сядьте в машину и посигнальте.",
++        "NMVI 0.2.0 requires ViceHook 0.3.2+ and recommends VISE 0.7.1. Preserve client.ini, recipe.txt and the VFS provider." => "Для NMVI 0.2.0 нужен ViceHook 0.3.2+, рекомендуется VISE 0.7.1. Сохраните client.ini, recipe.txt и провайдер VFS.",
++        "Duplicate plugin name: {} and {}." => "Повтор имени плагина — {} и {}.",
++        "Full GoreVI includes Brutal Fistfights VI. Use only one edition." => "В полную версию GoreVI входит Brutal Fistfights VI. Оставьте одну версию.",
++        "MyRyde must be in the same mods folder as ViceMenu. ViceMenu was found at {}." => "Установите MyRyde в папку mods рядом с ViceMenu ({}).",
++        "ViceJobs needs ViceJobsBank.asi in mods to process payments." => "Для выплат ViceJobs нужен ViceJobsBank.asi в mods.",
++        "The Octane author recommends disabling Kerosene before playing." => "Автор Octane советует отключить Kerosene.",
++        "The package contains RPF. The copy does not combine internal changes of two files nor guarantee the loader mounts it." => "Пакет содержит RPF. Копирование не объединит правки двух файлов и не гарантирует загрузку.",
++        "The package includes loader files themselves. Separate the host from the mod." => "В комплекте есть загрузчик. Отделите его от мода.",
++        "The package brings a proxy DLL for the engine folder. Check which loader should control that file." => "Есть прокси DLL для движка. Проверьте, какой загрузчик должен ей управлять.",
++        "ReShade package: check the runtime and add-on support in the engine folder." => "Для ReShade проверьте среду и поддержку дополнений в папке движка.",
++        "ScriptHook VI package: no SHVI or VISE loader was found." => "Для ScriptHook VI не найден SHVI или VISE.",
++        "Possible resource overlap: {} and {}." => "Возможен конфликт ресурсов {} и {}.",
++        "vicerpf project detected. The installation requires the vicerpf/ViceHook flow indicated by the author." => "Для этого проекта vicerpf следуйте инструкции автора по vicerpf/ViceHook.",
++        "Protagonist Swap and Mandy Love may compete for the protagonist's appearance." => "Protagonist Swap и Mandy Love могут одновременно менять внешность героя.",
++        "Protagonist Swap and Menyoo Store (iFruit Store) appear together in the Protagonist Swap entry's conflict list." => "По данным каталога Protagonist Swap конфликтует с Menyoo Store (iFruit Store).",
++        "Protagonist Swap and Vicky Love may compete for the protagonist's appearance." => "Protagonist Swap и Vicky Love могут одновременно менять внешность героя.",
++        "Real Brands and Real Places use the same string-replacement engine; possible overlap." => "Real Brands и Real Places используют один механизм замены строк. Возможен конфликт.",
++        "Only one Kerosene per installation. VICE Menu and Kerosene use the same file: replace, do not duplicate." => "Оставьте одну копию Kerosene. VICE Menu и Kerosene используют один файл.",
++        "VI DualSense Audio was tested by the author on Vodka. The audio route may not match in this runner." => "Автор проверял VI DualSense Audio на VODKA. В этой сборке вывод звука может отличаться.",
++        "VICE Menu (ViceMenu) and Kerosene are two different mod menus; use only one at a time." => "Выберите одно меню, ViceMenu или Kerosene.",
++        "VISF does not work with VISE (same xinput1_4.dll). Choose one of the loaders." => "VISF и VISE используют одну xinput1_4.dll. Выберите один загрузчик.",
++        "ViceCam: the docs advise disabling VISE's freecam.luau script." => "Для ViceCam рекомендуется отключить freecam.luau из VISE.",
++        "ViceHook already exists in mods at the runner root. Avoid a second copy in bin/mods." => "ViceHook уже есть в mods. Избегайте второй копии в bin/mods.",
++        "ViceJobs requires ViceHook 0.9.0+ and ViceMenu in the same mods folder as the plugin. Restart the game after updating." => "Для ViceJobs нужны ViceHook 0.9.0+ и ViceMenu в той же папке mods. Перезапустите игру после обновления.",
++        "VicePeds: NPCs in story mode; the author warns it can crash if mixed with other NPC/ped mods. Use in a new game and disable if the game freezes." => "VicePeds может конфликтовать с другими модами NPC. Тестируйте в новой игре и отключите при зависании.",
++        "all-languages.asi and translations (Arabic, Lithuanian, etc.) touch language/fonts: enable only one at a time." => "Включайте только один мод языка и шрифтов, включая all-languages.asi.",
++        "vi_radio.asi: use a single radio version/station at a time (Radio Volume Control, Custom Radio, Our Radio and VISE packages replace the same file)." => "Разные версии радио заменяют vi_radio.asi. Выберите одну станцию.",
++        "The bin folder is a link. Select the real folder." => "Папка bin является ссылкой. Выберите исходную папку.",
++        "File changed outside the manager: {}" => "Файл изменён вне менеджера — {}",
++        "File missing or in conflict: {}" => "Файл отсутствует или конфликтует — {}",
++        "Duplicate paths in the registry." => "В реестре повторяются пути.",
++        "Disable the mod before deleting: files are still in the installation." => "Отключите мод перед удалением. Его файлы ещё используются.",
++        "Invalid destination in the registry." => "Недопустимый путь в реестре.",
++        "Destination has no directory." => "Нет папки назначения.",
++        "Executable has no directory." => "Нет папки исполняемого файла.",
++        "Close the game before changing the mods in this installation." => "Закройте игру перед изменением модов.",
++        "Could not move {}: {}" => "Не удалось переместить {} — {}",
++        "Could not check whether the game is open." => "Не удалось проверить, запущена ли игра.",
++        "Another manager is modifying the installation." => "Другой менеджер изменяет файлы сборки.",
++        "Installation folder not found." => "Папка сборки не найдена.",
++        "Empty mod registry." => "Реестр модов пуст.",
++        "Read-only: sibling files found in the mod folders are not deleted by removal." => "Только просмотр. Соседние файлы останутся на месте.",
++        "SystemRoot unavailable." => "SystemRoot недоступен.",
++        "Radio Volume Control uses a winmm.dll proxy made for AMD 4.7.3. On this Larp More Better the overlay was followed by a D3D12 failure. The mod stays disabled on this runner." => "Radio Volume Control отключён в этой сборке Larp More Better из-за сбоя D3D12 с прокси winmm.dll для AMD 4.7.3.",
++        "{} is still in the installation (mod active)" => "{} всё ещё в сборке (мод активен)",
++        "{} was changed outside the manager" => "{} изменён вне менеджера",
++        "A file occupies the folder {}" => "Путь папки занят файлом — {}",
++        "Already exists {}" => "Уже существует — {}",
++        "The mod registry is a link." => "Реестр модов является ссылкой.",
++        "Save package detected. The import path depends on the launcher and the player's profile." => "Обнаружены сохранения. Путь зависит от лаунчера и профиля.",
++        "File missing in the official package: {}" => "В официальном пакете нет файла {}",
++        "Unnamed file." => "Файл без имени.",
++        "Path outside the package: {}" => "Путь за пределами пакета — {}",
++        "Empty path in the package." => "Пустой путь в пакете.",
++        "Invalid internal catalog" => "Ошибка внутреннего каталога",
++        "Duplicate destination: {}" => "Путь назначения повторяется — {}",
++        "Choose the original folder or file." => "Выберите исходную папку или файл.",
++        "Choose a single ViceJobs version." => "Выберите одну версию ViceJobs.",
++        "Unexpected structure in the ViceJobs inner ZIP." => "Неверная структура вложенного ZIP ViceJobs.",
++        "Link found at {}" => "Обнаружена ссылка — {}",
++        "No mod files found. The package contains only documentation or installers." => "В пакете только документация или установщики. Файлов мода нет.",
++        "Invalid Windows name: {}" => "Недопустимое имя Windows — {}",
++        "Reserved Windows name: {}" => "Зарезервированное имя Windows — {}",
++        "Could not open the source." => "Не удалось открыть источник.",
++        "Could not open the file. {}" => "Не удалось открыть файл. {}",
++        "The path has invalid characters." => "В пути недопустимые символы.",
++        "The package contains links or special files." => "Пакет содержит ссылки или специальные файлы.",
++        "The system tar is not available." => "Системная утилита tar недоступна.",
++        "Package has no name." => "У пакета нет имени.",
++        "Invalid catalog content index" => "Ошибка индекса каталога",
++        ".asi file and text mentions VISE: plugins." => "Плагин .asi для VISE — папка plugins.",
++        ".asi/.dll file without a mentioned folder: mods." => "Для .asi и .dll без указанного пути используется mods.",
++        ".lua file: ideally mods/scripts/<mod> (ViceMenu)." => "Для .lua рекомендуется mods/scripts/<mod> (ViceMenu).",
++        ".luau file present: the default folder is scripts." => "Для .luau по умолчанию используется scripts.",
++        "Text mentions Kerosene: it is a Kerosene add-on/plugin." => "Упомянут Kerosene. Это дополнение для него.",
++        "Text mentions ReShade: the file goes next to the game exe (bin/)." => "Файл ReShade помещается рядом с исполняемым файлом игры (bin/).",
++        "Text mentions VISE: the mod depends on VISE (vise_core.dll + xinput1_4.dll)." => "Для мода нужен VISE (vise_core.dll и xinput1_4.dll).",
++        "Text mentions ViceHook: confirm ViceHook (ViceHook.dll + ViceMenu.asi) is installed." => "Проверьте установку ViceHook.dll и ViceMenu.asi.",
++        "Text mentions the 'mods' folder." => "В инструкции указана папка mods.",
++        "Text mentions the 'plugins' folder." => "В инструкции указана папка plugins.",
++        "Text mentions the 'scripts' folder." => "В инструкции указана папка scripts.",
++        "Text indicates the shvi folder (ScriptHook VI plugin)." => "Указана папка shvi (ScriptHook VI).",
++        "Text indicates mods/scripts/<mod> (ViceMenu Lua mod)." => "Указана папка mods/scripts/<mod> для Lua в ViceMenu.",
++        "Text says to copy into the 'mods' folder, next to ViceHook.dll." => "Скопируйте в папку mods рядом с ViceHook.dll.",
++        "Download failed for {}: {}" => "Не удалось скачать {} — {}",
++        "LOCALAPPDATA unavailable." => "LOCALAPPDATA недоступен.",
++        "SHA-256 does not match the official release of {}." => "SHA-256 не совпадает с официальной версией {}.",
++        "The system curl could not be started." => "Не удалось запустить системный curl.",
++        "The VISE package does not contain the core." => "В пакете VISE нет ядра.",
++        "The manager requires the game to be closed to change files and never overwrites an existing destination." => "Перед изменением файлов закройте игру. Менеджер не перезаписывает существующие файлы.",
++        "The operation was interrupted." => "Операция прервана.",
++        "The Larp More Better env.ini will receive LARP_PLUGIN_HOST=ViceHook.dll. VISE keeps its current proxy." => "В env.ini Larp More Better появится LARP_PLUGIN_HOST=ViceHook.dll. Прокси VISE сохранится.",
++        "env.ini already defines another LARP_PLUGIN_HOST. Review that value before installing ViceHook." => "Проверьте значение LARP_PLUGIN_HOST в env.ini перед установкой ViceHook.",
++        "env.ini update failed and ViceHook could not be disabled" => "Не удалось обновить env.ini и отключить ViceHook.",
++        "Could not update env.ini. ViceHook files were left disabled." => "Не удалось обновить env.ini. Файлы ViceHook остались отключены.",
++        "Could not read env.ini" => "Не удалось прочитать env.ini",
++        "Could not remove the mod registry." => "Не удалось удалить запись мода.",
++        "Managed mod not found." => "Управляемый мод не найден.",
++        "Contractor installation not found." => "The Contractor не найден.",
++        "The source was changed." => "Источник изменился.",
++        "File missing in the stored mod: {}" => "В хранилище нет файла {}",
++        "File changed outside the manager: {}. Deletion was cancelled to avoid data loss." => "Файл {} изменён вне менеджера. Удаление отменено во избежание потери данных.",
++        "Mod enabled." => "Мод включён.",
++        "Mod disabled. Files were stored." => "Мод отключён. Файлы сохранены.",
++        "Mod imported and enabled." => "Мод импортирован и включён.",
++        "This file is already managed." => "Этот файл уже под управлением менеджера.",
++        "Enter the mod name." => "Введите название мода.",
++        "No mod files to import." => "Нет файлов для импорта.",
++        "Windows error {}" => "Ошибка Windows {}",
++        "{loader}: {stem} — {text}" => "{loader} — {stem} · {text}",
++        "Log failure" => "Ошибка в журнале",
++        "Larp More Better or Vodka folder" => "Папка Larp More Better или VODKA",
++        "Packages" => "Пакеты",
++        "Mod files" => "Файлы модов",
++        "Radio · radio_mod_log.txt" => "Радио · radio_mod_log.txt",
++        "The directory is a link." => "Папка является ссылкой.",
++        "{} requires a separate flow for console, save or media. Check LC entry {}." => "Для {} нужна отдельная процедура. Проверьте карточку LC {}.",
++        "Incomplete: enable or disable to align the files before deleting." => "Неполный комплект. Перед удалением включите или отключите мод.",
++        "NMVI: the author tested VISE 0.7.1 with ViceHook 0.14.0 and 0.14.2." => "Автор NMVI проверял VISE 0.7.1 с ViceHook 0.14.0 и 0.14.2.",
++        "SAVE .JSON" => "СОХРАНИТЬ .JSON",
++        "Larp: D3D12 failure 0x887A002B after starting with the winmm.dll proxy and the radio overlay." => "Сбой D3D12 0x887A002B при запуске Larp с winmm.dll и панелью радио.",
++        "VI DualSense Audio: the audio routing signature did not match; the mod did not apply the change." => "VI DualSense Audio не изменил звук из-за несовпадения сигнатуры.",
++        "OPEN INSTRUCTIONS" => "ОТКРЫТЬ ИНСТРУКЦИЮ",
++        "Instructions opened: {}" => "Открыта инструкция — {}",
++        "Could not open the instructions: {:#}" => "Не удалось открыть инструкцию — {:#}",
++        "Instruction file missing from the package: {:#}" => "Нет инструкции в пакете — {:#}",
++        "Not informed." => "Нет данных.",
++        "not informed" => "нет данных",
++        "Not informed" => "Нет данных",
++        "None declared." => "Не указано.",
++        "none declared" => "не указано",
++        "mods folder next to ViceHook.dll." => "папка mods рядом с ViceHook.dll.",
++        "Vodka's mods folder." => "Папка mods сборки VODKA.",
++        "VODKA's mods folder (launcher: Mods > Open folder)." => "Папка mods сборки VODKA (Моды → Открыть папку).",
++        "mods/ folder next to vodka.exe (VODKA launcher: Mods > Open folder)." => "Папка mods/ рядом с vodka.exe.",
++        "plugins/ folder next to vodka.exe (file GrooveAnywhere.asi)." => "Папка plugins/ рядом с vodka.exe (GrooveAnywhere.asi).",
++        "Destination occupied or reserved: {}" => "Путь занят или зарезервирован — {}",
++        "Disable the mod before deleting: {} is still in the installation." => "Перед удалением отключите мод. В сборке остался файл {}.",
++        "UPDATE MOD" => "ОБНОВИТЬ МОД",
++        "Mod already installed: {} — UPDATE replaces the current version{}." => "Мод {} уже установлен. Обновление заменит текущую версию{}.",
++        "{} old file(s) leave the installation" => "Будет убрано старых файлов — {}",
++        "Mod updated and enabled." => "Мод обновлён и включён.",
++        "Mod already installed: {} — installing replaces the current version." => "Мод {} уже установлен. Установка заменит текущую версию.",
++        "Skipped (already installed by {}): {}" => "Пропущено (уже установлено модом {}) — {}",
++        "Installed dependency: {} — installation will replace the files from this version{}." => "Зависимость {} уже установлена. Её файлы будут заменены{}.",
++        "Will be replaced: {}" => "Будет заменён файл {}",
++        "{} FILES WILL BE REPLACED" => "ФАЙЛОВ К ЗАМЕНЕ — {}",
++        "LOADERS" => "ЗАГРУЗЧИКИ",
++        "existing configuration" => "текущая конфигурация",
++        "The previous version will be replaced. A backup will be kept in the .vice-mods folder." => "Предыдущая версия будет заменена. Копия сохранится в .vice-mods.",
++        "Keep VISE and ViceHook when compatible" => "Сохранить VISE и ViceHook при совместимости",
++        "Replace the previous loader" => "Заменить прежний загрузчик",
++        "Coexistence requires separate destinations and a single xinput1_4.dll proxy. Review the warnings and version compatibility." => "Для совместной работы нужны разные папки и одна xinput1_4.dll. Проверьте предупреждения и совместимость версий.",
++        "Choose a version" => "Выберите версию",
++        "Check compatibility with your runner and mods." => "Проверьте совместимость со сборкой и модами.",
++        "LATER" => "ПОЗЖЕ",
++        "VIEW RELEASES" => "ВЕРСИИ",
++        "New VIse Manager version available: v{} (current v{}). {}" => "Доступен VIse Manager v{} (установлен v{}). {}",
++        "Could not check for updates: {}" => "Не удалось проверить обновления — {}",
++        "The latest release is not stable." => "Последняя версия нестабильна.",
++        "Invalid update response." => "Неверный ответ сервера обновлений.",
++        "Update response is too large." => "Слишком большой ответ сервера.",
++        "GAME" => "ИГРА",
++        "Select the launcher executable" => "Выберите исполняемый файл лаунчера",
++        "Select the installation folder for this launcher" => "Выберите папку сборки для лаунчера",
++        "Select the launcher executable in CHANGE INSTALLATION." => "Укажите файл лаунчера через «Сменить сборку».",
++        "Started: {}" => "Запущено — {}",
++        "START GAME" => "ИГРАТЬ",
++        "GAME RUNNING" => "ИГРА ЗАПУЩЕНА",
++        "RUNNING" => "ЗАПУЩЕНО",
++        "EXECUTABLE NOT FOUND" => "ФАЙЛ НЕ НАЙДЕН",
++        "Game started with {}" => "Игра запущена через {}",
++        "The game is already running ({})." => "Игра уже запущена ({}).",
++        "Active process: {}" => "Активный процесс — {}",
++        "Launches {} from the installation folder." => "Запускает {} из папки сборки.",
++        "Select the installation to start the game from here." => "Выберите сборку для запуска игры.",
++        "Could not find larp-launcher.exe, vodka.exe, tequila.exe, victory.exe, darner.exe, clancy.exe or another engine executable in this installation." => "Не найден исполняемый файл движка или лаунчера.",
++        "Engine or installation folder" => "Движок или папка сборки",
++        "Point to the installation folder (Larp More Better, Vodka, Tequila, Victory, Darner, Clancy…) via CHANGE INSTALLATION." => "Нажмите «Сменить сборку» и укажите папку движка.",
++        "The game executable (game_scarlett_master.exe) was not found. Put the game folder next to the installation or open the engine launcher once to save the path." => "Нет game_scarlett_master.exe. Укажите путь к игре в лаунчере или поместите папку игры рядом со сборкой.",
++        "The game (game_scarlett_master.exe) was not found in the known folders; put the game folder next to the installation or open the engine launcher once." => "Нет game_scarlett_master.exe. Откройте лаунчер или поместите папку игры рядом со сборкой.",
++        "BACKUPS" => "КОПИИ",
++        "INSTALLATION SNAPSHOTS" => "РЕЗЕРВНЫЕ КОПИИ СБОРКИ",
++        "NO BACKUPS" => "КОПИЙ НЕТ",
++        "CREATE SNAPSHOT" => "СОЗДАТЬ КОПИЮ",
++        "DELETE SNAPSHOT" => "УДАЛИТЬ КОПИЮ",
++        "Dismiss notice" => "Скрыть",
++        "Entry {} requires ViceHook.dll, which was not found in this installation or in the package." => "Для {} нужна ViceHook.dll. Файл не найден.",
++        "Entry {} mentions ViceMenu, which was not detected." => "В карточке {} указан ViceMenu. Он не найден.",
++        "This mod uses ViceHook, but only VISE was detected. Check whether the mod requires ViceHook.dll." => "Найден только VISE. Проверьте, нужна ли моду ViceHook.dll.",
++        "{} (latest)" => "{} (последняя)",
++        "Merge VISE + ViceHook (experimental)" => "Объединить VISE и ViceHook (экспериментально)",
++        "Install VISE + ViceHook" => "VISE + ViceHook",
++        "Install one loader" => "Один загрузчик",
++        "{} only" => "Только {}",
++        "Older versions" => "Предыдущие версии",
++        "Replaces managed loaders, including the merged installation. A backup will be created." => "Заменяет загрузчики, включая объединённые. Будет создана копия.",
++        "This installation will replace managed loaders, including the merged installation. A backup will be created." => "Загрузчики будут заменены, включая объединённые. Будет создана копия.",
++        "The record for {} is incomplete. Check its files before replacing the loader." => "Запись {} неполная. Проверьте файлы перед заменой загрузчика.",
++        "Experimental: combines VISE with the ViceHook DLL in the game folder. The standalone ViceMenu is excluded. Disable standalone ViceHook before installing." => "Экспериментальное объединение VISE и ViceHook без отдельного ViceMenu. Сначала отключите самостоятельный ViceHook.",
++        "Disable standalone ViceHook before merging: {}" => "Сначала отключите отдельный ViceHook — {}",
++        "Permanently delete snapshot {}?" => "Удалить копию {} навсегда?",
++        "Snapshot deleted: {}" => "Копия удалена — {}",
++        "RESTORE" => "ВОССТАНОВИТЬ",
++        "COMPARE" => "СРАВНИТЬ",
++        "SELECTED" => "ВЫБРАНО",
++        "SNAPSHOTS FOLDER" => "ПАПКА КОПИЙ",
++        "SAME AS SNAPSHOT" => "СОВПАДАЕТ С КОПИЕЙ",
++        "Create snapshot" => "Создать копию",
++        "What should this snapshot keep?" => "Что включить в копию?",
++        "Mods + Configs: keeps .vice-mods, mod folders and loader configs." => "Моды и настройки включают .vice-mods, папки модов и настройки загрузчика.",
++        "Full folder: copies the engine folder without logs, cache and backups." => "Вся папка движка без журналов, кеша и резервных копий.",
++        "Full folder" => "Вся папка",
++        "Cancel" => "Отмена",
++        "Click RESTORE again to confirm. The current state will be saved to rollback-* before being overwritten." => "Ещё раз нажмите «Восстановить». Текущее состояние будет сохранено в rollback-* перед заменой.",
++        "The snapshot keeps .vice-mods, mod folders and loader configs; the full one copies the engine folder without logs, cache and backups." => "Обычная копия включает моды и настройки загрузчика. Полная сохраняет папку движка без журналов, кеша и резервных копий.",
++        "Pick a snapshot to see what changed since it." => "Выберите копию для сравнения.",
++        "Create a snapshot before changing mods: you can roll everything back in one click." => "Создайте копию перед изменением модов, чтобы можно было вернуть прежнее состояние.",
++        "Select the installation to create mod snapshots." => "Выберите сборку для создания копии.",
++        "EXPORT" => "ЭКСПОРТ",
++        "Export mod list" => "Экспорт списка модов",
++        "Save mod list (.json)" => "Сохранить список (.json)",
++        "Save mod list (.md)" => "Сохранить список (.md)",
++        "Save mod list (.txt)" => "Сохранить список (.txt)",
++        "Text" => "Текст",
++        "JSON (.json)" => "JSON (.json)",
++        "Markdown (.md)" => "Markdown (.md)",
++        "Text (.txt)" => "Текст (.txt)",
++        "Mods + Configs" => "Моды и настройки",
++        "Full engine folder" => "Вся папка движка",
++        "New: {}" => "Новых — {}",
++        "Changed: {}" => "Изменено — {}",
++        "Removed: {}" => "Удалено — {}",
++        "Close the game before creating a snapshot." => "Закройте игру перед созданием копии.",
++        "Close the game before restoring a snapshot." => "Закройте игру перед восстановлением.",
++        "Could not copy {}" => "Не удалось скопировать {}",
++        "Invalid identifier." => "Неверный идентификатор.",
++        "Snapshot not found: {}" => "Копия не найдена — {}",
++        "File missing from the snapshot: {}" => "В копии нет файла {}",
++        "Could not replace {}" => "Не удалось заменить {}",
++        "Could not restore {}" => "Не удалось восстановить {}",
++        "Mod list saved to {}" => "Список модов сохранён в {}",
++        "{} files · {} · {}" => "Файлов — {} · {} · {}",
++        "empty" => "пусто",
++        "Last restore: previous state kept at {}" => "До восстановления файлы были сохранены в {}",
++        "CHANGES ({})" => "ИЗМЕНЕНИЯ ({})",
++        "Snapshot created: {} files ({})" => "Создана копия из {} файлов ({})",
++        "Snapshot restored. Previous state at {}" => "Копия восстановлена. Предыдущее состояние в {}",
++        "The Contractor can now be enabled or disabled here." => "Теперь здесь можно включать и отключать The Contractor.",
++        "More than one record has this dependency. Resolve the records before replacing." => "Зависимость есть в нескольких записях. Устраните дубликаты перед заменой.",
++        "Backup kept at {}" => "Копия сохранена в {}",
++        "Select the folder with larp.exe, vodka.exe, tequila.exe, victory.exe, darner.exe, clancy.exe or the folder that contains bin." => "Выберите папку с исполняемым файлом движка или папку, содержащую bin.",
++        "{} (copy in {} paths)" => "{} (число копий — {})",
++        "Game executable not found." => "Исполняемый файл игры не найден.",
++        "Could not start {}" => "Не удалось запустить {}",
++        "{}. Some files were left pending; refresh the list and try again." => "{}. Остались необработанные файлы. Обновите список и повторите попытку.",
++        "Invalid backup name" => "Неверное имя копии",
++        "Backup file is a link." => "Файл копии является ссылкой.",
++        "Invalid backup folder" => "Неверная папка копии",
++        "Record contains a link." => "Запись содержит ссылку.",
++        "Record without id" => "Запись без идентификатора",
++        "Destination has no folder." => "Нет папки назначения.",
++        "Invalid update address: {}" => "Неверный адрес обновления — {}",
++        "Unexpected release page: {}" => "Неожиданная страница релиза — {}",
++        "Address not allowed: {}" => "Недопустимый адрес — {}",
++        "Could not open the browser." => "Не удалось открыть браузер.",
++        "The browser did not accept the address." => "Браузер отклонил адрес.",
++        "The instructions document is no longer available in this package." => "Инструкция недоступна в пакете.",
++        "Notepad: {}" => "Блокнот — {}",
++        "default association: {}" => "Приложение по умолчанию — {}",
++        "Open with: {}" => "Открыть с помощью {}",
++        "Could not open {}" => "Не удалось открыть {}",
++        "File is not a text document: {}" => "Это не текстовый документ — {}",
++        "Notepad not available outside Windows" => "Блокнот доступен только в Windows",
++        "Open with not available outside Windows" => "Выбор приложения доступен только в Windows",
++        "ShellExecuteW returned {} for {}" => "ShellExecuteW вернул {} для {}",
++        "ShellExecuteW unavailable outside Windows" => "ShellExecuteW доступен только в Windows",
++        "Default association unavailable outside Windows" => "Приложение по умолчанию доступно только в Windows",
++        "Local mod" => "Локальный мод",
++        "VISE package" => "Пакет VISE",
++        "LOCAL SWITCH" => "ЛОКАЛЬНОЕ УПРАВЛЕНИЕ",
++        "Settings and saves stay in place." => "Настройки и сохранения остаются на месте.",
++        "Close the game to change mods." => "Закройте игру, чтобы переключить мод.",
++        "Check missing or duplicate files." => "Проверьте отсутствующие файлы и дубликаты.",
++        "Mod disabled." => "Мод отключён.",
++        "State changed. Refresh." => "Состояние изменилось. Обновите список.",
++        "Refresh and check duplicate files." => "Обновите список и проверьте дубликаты.",
++        "Wrong installation" => "Выбрана другая сборка",
++        "Unknown plugin" => "Неизвестный мод",
++        _ => en,
++    }
++}
+diff --git a/src/snapshot.rs b/src/snapshot.rs
+index ab5b01d..b89a732 100644
+--- a/src/snapshot.rs
++++ b/src/snapshot.rs
+@@ -29,6 +29,9 @@ const MANIFEST: &str = "manifest.json";
+ /// estado gerenciado (`.vice-mods`): pastas de mods e configurações do loader.
+ const MOD_NAMES: &[&str] = &[
+     "mods",
++    ".vise-local-disabled",
++    "packages",
++    "superman_settings.ini",
+     "plugins",
+     "scripts",
+     "shvi",
